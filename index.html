@@ -7,7 +7,7 @@
 <meta name="description" content="FROID DE NOVEMBRE — tee-shirts, illustrations & prints. Séries limitées, imprimé en France.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Archivo+Black&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Archivo+Black&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Gochi+Hand&display=swap" rel="stylesheet">
 <style>
 :root{
   --noir:#131313;
@@ -441,6 +441,83 @@ footer .cc{
 }
 .upload-zone:hover{background:var(--ciel2)}
 .upload-zone img{max-width:110px;border:2.5px solid var(--noir);margin-top:12px}
+/* ============ ANIMATIONS CLIC ============ */
+@keyframes sacWiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) scale(1.12)}45%{transform:rotate(11deg) scale(1.14)}70%{transform:rotate(-6deg) scale(1.05)}}
+.cart-cell.wiggle svg{animation:sacWiggle .6s ease}
+.burst-star{
+  position:fixed;z-index:350;pointer-events:none;
+  font-size:19px;line-height:1;font-family:'Archivo Black',sans-serif;
+  will-change:transform,opacity;text-shadow:1.5px 1.5px 0 rgba(19,19,19,.35);
+}
+.fly-dot{
+  position:fixed;z-index:340;pointer-events:none;
+  width:36px;height:36px;border-radius:50%;
+  background:var(--rose);border:3px solid var(--noir);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Archivo Black',sans-serif;font-size:16px;color:#fff;
+  box-shadow:2px 2px 0 rgba(19,19,19,.5);
+}
+.card.smoosh .card-visual{animation:smoosh .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes smoosh{0%{transform:scale(1)}35%{transform:scale(.93,.88) rotate(-1.2deg)}70%{transform:scale(1.05,1.07) rotate(.8deg)}100%{transform:scale(1)}}
+
+/* ============ MODALE PRODUIT / LIGHTBOX ============ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(19,19,19,.5);z-index:210;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  width:min(440px,94vw);max-height:92vh;overflow:auto;
+  background:#fff;border:var(--bord);box-shadow:10px 10px 0 rgba(19,19,19,.85);
+  animation:modalPop .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes modalPop{from{opacity:0;transform:scale(.78) rotate(-2.5deg)}to{opacity:1;transform:none}}
+.modal .visu{
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  border-bottom:var(--bord);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 72%,rgba(255,255,255,.95) 100%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 12px,rgba(255,255,255,0) 12px 34px,rgba(255,255,255,.22) 34px 44px,rgba(255,255,255,0) 44px 74px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.4) 0 12px,rgba(255,255,255,0) 12px 34px,rgba(255,255,255,.22) 34px 44px,rgba(255,255,255,0) 44px 74px),
+    linear-gradient(180deg,#FF7B7B,#F55);
+}
+.modal .visu .tee{width:76%;height:auto}
+.modal .visu img{width:100%;height:100%;object-fit:cover}
+.modal .visu.blanc{background:#fff}
+.modal-body{padding:20px 22px 24px}
+.modal-body .n{font-family:'Archivo Black',sans-serif;font-size:17px;text-transform:uppercase}
+.modal-body .sub{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#777;text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+.modal-body .prix{font-family:'Archivo Black',sans-serif;font-size:24px;margin:12px 0 16px}
+.cap-big{font-family:'Gochi Hand',cursive;font-size:26px;text-align:center}
+
+/* ============ GALERIE ============ */
+.gal-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));
+  gap:40px;max-width:1120px;margin:0 auto;padding:14px 30px 90px;
+}
+.polaroid{
+  background:#fff;border:var(--bord);box-shadow:6px 6px 0 rgba(19,19,19,.55);
+  padding:12px 12px 6px;position:relative;cursor:pointer;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+}
+.polaroid:nth-child(4n+1){transform:rotate(-2.4deg)}
+.polaroid:nth-child(4n+2){transform:rotate(1.9deg)}
+.polaroid:nth-child(4n+3){transform:rotate(-1.1deg)}
+.polaroid:nth-child(4n){transform:rotate(2.6deg)}
+.polaroid:hover{transform:rotate(0) scale(1.06);z-index:5;box-shadow:9px 9px 0 rgba(19,19,19,.55)}
+.polaroid::before{
+  content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:88px;height:26px;background:rgba(255,236,150,.9);
+  border:1.5px solid rgba(19,19,19,.25);z-index:2;
+}
+.polaroid .ph{
+  aspect-ratio:1;overflow:hidden;border:2.5px solid var(--noir);background:#FDFDFD;
+  display:flex;align-items:center;justify-content:center;
+}
+.polaroid .ph img{width:100%;height:100%;object-fit:cover}
+.polaroid .ph svg{width:76%}
+.polaroid .cap{font-family:'Gochi Hand',cursive;font-size:20px;text-align:center;margin-top:8px}
+
 :focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
 </style>
 </head>
@@ -487,6 +564,7 @@ footer .cc{
 
 <div class="menu-pop" id="menu-pop">
   <a onclick="closeMenu();go('home')"><span class="em">🏠</span> Boutique</a>
+  <a onclick="closeMenu();go('galerie')"><span class="em">🎨</span> Galerie</a>
   <a onclick="closeMenu();go('home','#contact')"><span class="em">✉</span> Contact</a>
   <a onclick="closeMenu();toggleCart(true)"><span class="em">🛍</span> Panier</a>
   <a onclick="closeMenu();go('admin')"><span class="em">🔧</span> Atelier</a>
@@ -534,6 +612,19 @@ footer .cc{
     </div>
   </section>
 
+</div>
+
+<!-- ================================ PAGE GALERIE -->
+<div class="page" id="page-galerie">
+  <div class="bandeau">
+    <div class="goth" style="font-size:clamp(36px,8vw,80px)">La Galerie</div>
+    <div class="tag-sticker"><span class="pastille"></span> Dessins &amp; illustrations — faits main</div>
+  </div>
+  <div class="gal-grid" id="gal-grid"></div>
+  <p class="empty-shop" id="gal-empty" style="display:none">Bientôt des dessins ici…</p>
+  <div style="text-align:center;padding:0 20px 80px">
+    <button class="big-btn" onclick="go('home')">← Retour boutique</button>
+  </div>
 </div>
 
 <!-- ================================ PAGE ADMIN -->
@@ -595,6 +686,25 @@ footer .cc{
       </div>
 
       <div class="window admin-window">
+        <div class="window-bar"><span class="t">galerie.exe (<span id="gal-count">0</span>)</span><span class="window-dots"><i>_</i><i>□</i><i>✕</i></span></div>
+        <div class="window-body">
+          <div class="admin-row">
+            <div class="field"><label>Titre du dessin</label><input id="g-title" type="text" placeholder="Loup d'hiver"></div>
+            <div class="field">
+              <label>Photo du dessin</label>
+              <div class="upload-zone" onclick="document.getElementById('g-img').click()">
+                Clique pour ajouter la photo<br><span style="opacity:.6">sans photo → croquis d'exemple</span>
+                <div id="g-preview"></div>
+              </div>
+              <input id="g-img" type="file" accept="image/*" style="display:none" onchange="previewArtImg(this)">
+            </div>
+          </div>
+          <button class="big-btn bleu" onclick="addArt()">Ajouter à la galerie →</button>
+          <div id="gal-admin-list" style="margin-top:20px"></div>
+        </div>
+      </div>
+
+      <div class="window admin-window">
         <div class="window-bar"><span class="t">mot-de-passe.exe</span><span class="window-dots"><i>_</i><i>□</i><i>✕</i></span></div>
         <div class="window-body">
           <div class="field"><label>Nouveau mot de passe</label><input id="new-pass" type="text" placeholder="Nouveau mot de passe"></div>
@@ -612,6 +722,7 @@ footer .cc{
   <div class="footer-goth">Froid de Novembre</div>
   <div class="footer-links">
     <a onclick="go('home')">Boutique</a>
+    <a onclick="go('galerie')">Galerie</a>
     <a onclick="go('home','#contact')">Contact</a>
     <a href="https://instagram.com/froiddenovembre" target="_blank" rel="noopener">Instagram</a>
     <a href="https://tiktok.com/@froiddenovembre" target="_blank" rel="noopener">TikTok</a>
@@ -636,6 +747,27 @@ footer .cc{
     <p class="checkout-note">Démo — le paiement réel sera branché sur Stripe / Shopify.</p>
   </div>
 </aside>
+
+<div class="modal-overlay" id="product-modal" onclick="if(event.target===this)closeProduct()">
+  <div class="modal">
+    <div class="window-bar"><span class="t">article.exe</span><span class="window-dots" style="cursor:pointer" onclick="closeProduct()"><i>_</i><i>□</i><i>✕</i></span></div>
+    <div class="visu" id="pm-visu"></div>
+    <div class="modal-body">
+      <div class="n" id="pm-name"></div>
+      <div class="sub" id="pm-sub"></div>
+      <div class="prix" id="pm-prix"></div>
+      <button class="big-btn bleu" style="width:100%" id="pm-add">Ajouter au panier 🛍</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="art-modal" onclick="if(event.target===this)closeArt()">
+  <div class="modal">
+    <div class="window-bar"><span class="t">dessin.exe</span><span class="window-dots" style="cursor:pointer" onclick="closeArt()"><i>_</i><i>□</i><i>✕</i></span></div>
+    <div class="visu blanc" id="am-visu"></div>
+    <div class="modal-body"><div class="cap-big" id="am-cap"></div></div>
+  </div>
+</div>
 
 <div class="toast" id="toast"><span class="em">★</span><span id="toast-txt">Ajouté au panier</span></div>
 
@@ -710,6 +842,23 @@ let cart = {};
 let currentFilter = "all";
 let editingId = null;
 let pendingImg = "";
+let pendingArtImg = "";
+let currentProductId = null;
+
+/* Croquis d'exemple pour la galerie (remplacés par tes vraies photos) */
+const galArts = {
+  loup:`<svg viewBox="0 0 100 100" fill="none" stroke="#131313" stroke-width="2.4"><path d="M30 22l9 15M70 22l-9 15M39 37h22l11 20-9 23H37l-9-23z"/><circle cx="44" cy="53" r="2.2" fill="#131313"/><circle cx="56" cy="53" r="2.2" fill="#131313"/><path d="M46 66h8l-4 6z" fill="#131313"/></svg>`,
+  lune:`<svg viewBox="0 0 100 100" fill="none" stroke="#131313" stroke-width="2.4"><circle cx="50" cy="46" r="25"/><path d="M61 25a25 25 0 0 0 0 42 25 25 0 0 1 0-42z" fill="#131313"/><path d="M18 82h64" stroke-dasharray="5 6"/></svg>`,
+  flocon:`<svg viewBox="0 0 100 100" fill="none" stroke="#131313" stroke-width="2.4"><path d="M50 10v80M15 30l70 40M15 70l70-40M50 25l-8-8M50 25l8-8M50 75l-8 8M50 75l8 8"/></svg>`,
+  branche:`<svg viewBox="0 0 100 100" fill="none" stroke="#131313" stroke-width="2.4"><path d="M50 90V20M50 70 30 52M50 58 68 42M50 40 36 28"/><circle cx="30" cy="52" r="3.4"/><circle cx="68" cy="42" r="3.4"/><circle cx="36" cy="28" r="3.4"/></svg>`
+};
+const defaultGallery = [
+  {id:1, title:"Loup d'hiver", img:"", art:"loup"},
+  {id:2, title:"Nuit froide", img:"", art:"lune"},
+  {id:3, title:"Premier flocon", img:"", art:"flocon"},
+  {id:4, title:"Branche givrée", img:"", art:"branche"},
+];
+let gallery = [...defaultGallery];
 
 function mockHTML(p){
   if(p.img) return `<img class="photo" src="${p.img}" alt="${p.name}">`;
@@ -719,7 +868,7 @@ function mockHTML(p){
 }
 
 /* ================= NAVIGATION ================= */
-const urls = {home:"https://froiddenovembre.com/boutique", admin:"https://froiddenovembre.com/atelier"};
+const urls = {home:"https://froiddenovembre.com/boutique", galerie:"https://froiddenovembre.com/galerie", admin:"https://froiddenovembre.com/atelier"};
 function go(page, anchor){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.getElementById("page-"+page).classList.add("active");
@@ -739,8 +888,8 @@ function euro(n){ return Number(n).toFixed(2).replace(".",",")+" €"; }
 function renderAll(){
   const list = currentFilter==="all" ? products : products.filter(p=>p.type===currentFilter);
   document.getElementById("shop-grid").innerHTML = list.map(p=>`
-    <article class="card">
-      <div class="card-visual" onclick="addToCart(${p.id})">
+    <article class="card" data-id="${p.id}">
+      <div class="card-visual" onclick="openProduct(${p.id})">
         ${p.badge?`<span class="badge ${p.badge==="Limité"?"rose":""}">${p.badge}</span>`:""}
         ${mockHTML(p)}
       </div>
@@ -753,6 +902,7 @@ function renderAll(){
       </div>
     </article>`).join("");
   document.getElementById("shop-empty").style.display = list.length ? "none" : "block";
+  renderGallery();
   renderAdminList();
 }
 function setFilter(f, btn){
@@ -762,11 +912,152 @@ function setFilter(f, btn){
   renderAll();
 }
 
+/* ================= ANIMATIONS DE CLIC ================= */
+function burst(x,y){
+  const glyphs=["★","✦","✳","✚","❄"];
+  const colors=["#FF7EC2","#4D9FFF","#F5D34D","#131313","#FFFFFF"];
+  for(let i=0;i<11;i++){
+    const s=document.createElement("span");
+    s.className="burst-star";
+    s.textContent=glyphs[i%glyphs.length];
+    s.style.color=colors[i%colors.length];
+    s.style.left=x+"px"; s.style.top=y+"px";
+    document.body.appendChild(s);
+    const a=Math.random()*Math.PI*2, d=55+Math.random()*75;
+    s.animate([
+      {transform:"translate(-50%,-50%) scale(1) rotate(0deg)",opacity:1},
+      {transform:`translate(calc(-50% + ${Math.cos(a)*d}px), calc(-50% + ${Math.sin(a)*d}px)) scale(.15) rotate(${Math.random()*220-110}deg)`,opacity:0}
+    ],{duration:620+Math.random()*320,easing:"cubic-bezier(.2,.8,.3,1)"}).onfinish=()=>s.remove();
+  }
+}
+function flyToCart(x,y){
+  const cell=document.querySelector(".cart-cell");
+  const t=cell.getBoundingClientRect();
+  const tx=t.left+t.width/2, ty=t.top+t.height/2;
+  const d=document.createElement("div");
+  d.className="fly-dot"; d.textContent="★";
+  d.style.left=x+"px"; d.style.top=y+"px";
+  document.body.appendChild(d);
+  d.animate([
+    {transform:"translate(-50%,-50%) scale(1)"},
+    {transform:`translate(calc(${tx-x}px - 50%), calc(${ty-y}px - 50%)) scale(.35)`,opacity:.9}
+  ],{duration:640,easing:"cubic-bezier(.3,-0.15,.25,1)"}).onfinish=()=>{
+    d.remove();
+    cell.classList.remove("wiggle"); void cell.offsetWidth; cell.classList.add("wiggle");
+  };
+}
+
 /* ================= PANIER ================= */
-function addToCart(id, btn){
+function addToCart(id, el){
   cart[id] = (cart[id]||0)+1;
   renderCart();
+  if(el){
+    const r = el.getBoundingClientRect();
+    const x = r.left + r.width/2, y = r.top + r.height/2;
+    burst(x,y);
+    flyToCart(x,y);
+    const card = el.closest(".card");
+    if(card){ card.classList.remove("smoosh"); void card.offsetWidth; card.classList.add("smoosh"); }
+  } else {
+    const cell=document.querySelector(".cart-cell");
+    cell.classList.remove("wiggle"); void cell.offsetWidth; cell.classList.add("wiggle");
+  }
   showToast("🛍","Ajouté au panier !");
+}
+
+/* ================= MODALE PRODUIT ================= */
+function openProduct(id){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  currentProductId = id;
+  document.getElementById("pm-visu").innerHTML = mockHTML(p);
+  document.getElementById("pm-name").textContent = p.name;
+  document.getElementById("pm-sub").textContent = (p.type==="tee"?"Tee-shirt · coton":"Print · papier d'art") + (p.badge?" · "+p.badge:"");
+  document.getElementById("pm-prix").textContent = euro(p.price);
+  document.getElementById("product-modal").classList.add("open");
+}
+function closeProduct(){ document.getElementById("product-modal").classList.remove("open"); }
+document.getElementById("pm-add").addEventListener("click", function(){
+  if(currentProductId==null) return;
+  addToCart(currentProductId, this);
+  setTimeout(closeProduct, 350);
+});
+
+/* ================= GALERIE ================= */
+function artHTML(g){
+  if(g.img) return `<img src="${g.img}" alt="${g.title}">`;
+  return galArts[g.art] || galArts.flocon;
+}
+function renderGallery(){
+  const grid = document.getElementById("gal-grid");
+  if(!grid) return;
+  grid.innerHTML = gallery.map(g=>`
+    <div class="polaroid" onclick="openArt(${g.id})">
+      <div class="ph">${artHTML(g)}</div>
+      <div class="cap">${g.title}</div>
+    </div>`).join("");
+  document.getElementById("gal-empty").style.display = gallery.length ? "none" : "block";
+  renderGalleryAdmin();
+}
+function openArt(id){
+  const g = gallery.find(x=>x.id===id);
+  if(!g) return;
+  document.getElementById("am-visu").innerHTML = artHTML(g);
+  document.getElementById("am-cap").textContent = g.title;
+  document.getElementById("art-modal").classList.add("open");
+}
+function closeArt(){ document.getElementById("art-modal").classList.remove("open"); }
+function previewArtImg(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  const img = new Image();
+  const reader = new FileReader();
+  reader.onload = e=>{
+    img.onload = ()=>{
+      const max = 1100;
+      let w = img.width, h = img.height;
+      if(w>max || h>max){ const k = max/Math.max(w,h); w=Math.round(w*k); h=Math.round(h*k); }
+      const c = document.createElement("canvas");
+      c.width=w; c.height=h;
+      c.getContext("2d").drawImage(img,0,0,w,h);
+      pendingArtImg = c.toDataURL("image/jpeg",.84);
+      document.getElementById("g-preview").innerHTML = `<img src="${pendingArtImg}" alt="aperçu">`;
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(f);
+}
+async function addArt(){
+  const title = document.getElementById("g-title").value.trim();
+  if(!title){ showToast("⚠","Donne un titre au dessin"); return; }
+  const artKeysG = Object.keys(galArts);
+  gallery.push({ id:Date.now(), title, img:pendingArtImg, art:artKeysG[Math.floor(Math.random()*artKeysG.length)] });
+  pendingArtImg = "";
+  document.getElementById("g-title").value="";
+  document.getElementById("g-preview").innerHTML="";
+  document.getElementById("g-img").value="";
+  await store.set("fdn3-gallery", gallery);
+  renderGallery();
+  showToast("🎨","Dessin ajouté !");
+}
+async function deleteArt(id){
+  if(!confirm("Retirer ce dessin de la galerie ?")) return;
+  gallery = gallery.filter(g=>g.id!==id);
+  await store.set("fdn3-gallery", gallery);
+  renderGallery();
+  showToast("🗑","Dessin retiré");
+}
+function renderGalleryAdmin(){
+  const box = document.getElementById("gal-admin-list");
+  if(!box) return;
+  const cnt = document.getElementById("gal-count");
+  if(cnt) cnt.textContent = gallery.length;
+  box.innerHTML = gallery.map(g=>`
+    <div class="admin-list-item">
+      <div class="admin-thumb" style="background:#fff">${artHTML(g)}</div>
+      <div class="admin-item-info"><div class="n">${g.title}</div><div class="r">Galerie</div></div>
+      <button class="mini-btn danger" onclick="deleteArt(${g.id})">Suppr.</button>
+    </div>`).join("") || `<p class="empty-msg" style="margin:10px 0">Aucun dessin.</p>`;
 }
 function changeQty(id, delta){
   cart[id] = (cart[id]||0)+delta;
@@ -959,6 +1250,8 @@ function sendContact(){
 (async function init(){
   const saved = await store.get("fdn3-products");
   if(saved && Array.isArray(saved) && saved.length) products = saved;
+  const savedGal = await store.get("fdn3-gallery");
+  if(savedGal && Array.isArray(savedGal) && savedGal.length) gallery = savedGal;
   const pass = await store.get("fdn3-pass");
   if(pass) adminPass = pass;
   renderAll();
