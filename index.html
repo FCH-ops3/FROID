@@ -589,6 +589,15 @@ footer .cc{
   <div class="grid" id="shop-grid"></div>
   <p class="empty-shop" id="shop-empty" style="display:none">Rien ici pour l'instant…</p>
 
+  <div class="bandeau" style="padding-top:20px">
+    <div class="goth" style="font-size:clamp(30px,6vw,60px)">La Galerie</div>
+    <div class="tag-sticker" style="transform:rotate(1.2deg)">✏ Dessins &amp; illustrations — faits main</div>
+  </div>
+  <div class="gal-grid" id="home-gal-grid" style="padding-bottom:30px"></div>
+  <div style="text-align:center;padding:0 20px 70px">
+    <button class="big-btn" onclick="go('galerie')">Voir toute la galerie 🎨</button>
+  </div>
+
   <div class="infos">
     <div><span class="em">💳</span><div><h4>Paiement sécurisé</h4><p>CB, Apple Pay &amp; PayPal via une plateforme certifiée.</p></div></div>
     <div><span class="em">📦</span><div><h4>Expédition 48h</h4><p>Partout en France, emballage soigné.</p></div></div>
@@ -989,14 +998,18 @@ function artHTML(g){
   return galArts[g.art] || galArts.flocon;
 }
 function renderGallery(){
-  const grid = document.getElementById("gal-grid");
-  if(!grid) return;
-  grid.innerHTML = gallery.map(g=>`
+  const pola = g => `
     <div class="polaroid" onclick="openArt(${g.id})">
       <div class="ph">${artHTML(g)}</div>
       <div class="cap">${g.title}</div>
-    </div>`).join("");
-  document.getElementById("gal-empty").style.display = gallery.length ? "none" : "block";
+    </div>`;
+  const grid = document.getElementById("gal-grid");
+  if(grid){
+    grid.innerHTML = gallery.map(pola).join("");
+    document.getElementById("gal-empty").style.display = gallery.length ? "none" : "block";
+  }
+  const homeGrid = document.getElementById("home-gal-grid");
+  if(homeGrid) homeGrid.innerHTML = gallery.slice(0,4).map(pola).join("");
   renderGalleryAdmin();
 }
 function openArt(id){
