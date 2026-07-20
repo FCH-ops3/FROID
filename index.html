@@ -3,733 +3,644 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FROID DE NOVEMBRE — Tee-shirts, illustrations & prints</title>
-<meta name="description" content="FROID DE NOVEMBRE — marque indépendante de tee-shirts, illustrations et prints. Séries limitées, imprimé en France.">
+<title>FROID DE NOVEMBRE — Boutique</title>
+<meta name="description" content="FROID DE NOVEMBRE — tee-shirts, illustrations & prints. Séries limitées, imprimé en France.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Archivo+Black&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --noir:#04060B;
-  --surface:#090D16;
-  --surface2:#0D1220;
-  --ligne:#161D2E;
-  --bleu:#3B82F6;
-  --glacier:#A5C8FF;
-  --texte:#F0F4FB;
-  --muted:#6E7A94;
-  --rouge:#EF4444;
-  --ease:cubic-bezier(.22,1,.36,1);
+  --noir:#131313;
+  --blanc:#FFFFFF;
+  --ciel1:#4D9FE8;
+  --ciel2:#BDEDF5;
+  --rouge:#FF5F5F;
+  --rose:#FF7EC2;
+  --bleu:#4D9FFF;
+  --gris:#D8D8D8;
+  --ombre:4px 4px 0 var(--noir);
+  --bord:3px solid var(--noir);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  background:var(--noir);
-  color:var(--texte);
+  background:linear-gradient(180deg,#5FA8EC 0%,#8CCBF2 18%,#BDEDF5 55%,#A8E4F0 100%) fixed;
+  color:var(--noir);
   font-family:'Archivo',sans-serif;
-  font-size:16px;line-height:1.6;
+  font-size:15px;line-height:1.6;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-::selection{background:var(--bleu);color:#fff}
+::selection{background:var(--rose);color:#fff}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .mono{font-family:'IBM Plex Mono',monospace}
-#snow{position:fixed;inset:0;z-index:60;pointer-events:none}
+.goth{font-family:'UnifrakturMaguntia',serif;font-weight:400}
+.black{font-family:'Archivo Black',sans-serif;font-weight:400}
 
-/* ================= PAGES ================= */
-.page{display:none;animation:pageIn .55s var(--ease)}
-.page.active{display:block}
-@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* ============ GRAIN ============ */
+body::after{
+  content:"";position:fixed;inset:0;z-index:500;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity:.09;mix-blend-mode:overlay;
+}
 
-/* ================= TRANSITION DE PAGE ================= */
-.wipe{position:fixed;inset:0;z-index:200;visibility:hidden;pointer-events:none}
-.wipe.active{visibility:visible;pointer-events:auto}
-.wipe .layer{position:absolute;inset:0;transform:translateY(101%);will-change:transform}
-.wipe .layer1{background:linear-gradient(180deg,#1D4ED8,#3B82F6)}
-.wipe .layer2{background:#05080F}
-.wipe.enter .layer1{transition:transform .65s cubic-bezier(.76,0,.24,1)}
-.wipe.enter .layer2{transition:transform .65s cubic-bezier(.76,0,.24,1) .09s}
-.wipe.enter .layer{transform:translateY(0)}
-.wipe.exit .layer2{transition:transform .65s cubic-bezier(.76,0,.24,1);transform:translateY(-101%)}
-.wipe.exit .layer1{transition:transform .65s cubic-bezier(.76,0,.24,1) .09s;transform:translateY(-101%)}
-.wipe.noanim .layer{transition:none!important}
-.wipe-brand{
-  position:absolute;inset:0;z-index:2;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
-  padding:20px;
+/* ============ SCROLLBAR RÉTRO ============ */
+::-webkit-scrollbar{width:16px}
+::-webkit-scrollbar-track{
+  background:linear-gradient(90deg,#7FC4F2,#A8DEF5);
+  border-left:3px solid var(--noir);
 }
-.wipe-flake{
-  font-size:20px;color:var(--glacier);
-  opacity:0;transform:scale(.4) rotate(-90deg);
-  transition:opacity .6s var(--ease) .15s,transform .8s var(--ease) .15s;
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,var(--rose),var(--bleu));
+  border:3px solid var(--noir);
+  border-radius:10px;
 }
-.wipe.show-brand .wipe-flake{opacity:1;transform:none}
-.wipe.hide-brand .wipe-flake{opacity:0;transform:scale(.4) rotate(90deg);transition-delay:0s}
-.wipe-word{
-  display:flex;flex-wrap:wrap;justify-content:center;
-  font-family:'Archivo Black',sans-serif;text-transform:uppercase;
-  font-size:clamp(26px,6.2vw,76px);line-height:1;letter-spacing:.02em;color:#fff;
-}
-.wipe-word .wd{display:inline-flex}
-.wipe-word .sp{width:.45em}
-.wipe-word .lt{display:inline-block;overflow:hidden;padding-bottom:.06em}
-.wipe-word .lt span{display:inline-block;transform:translateY(120%);transition:transform .75s var(--ease)}
-.wipe.show-brand .lt span{transform:none}
-.wipe.hide-brand .lt span{transform:translateY(-120%);transition-duration:.5s}
-.wipe-line{
-  width:0;height:1px;background:rgba(165,200,255,.55);
-  transition:width 1s var(--ease) .35s;
-}
-.wipe.show-brand .wipe-line{width:min(340px,64vw)}
-.wipe.hide-brand .wipe-line{width:0;transition:width .4s var(--ease)}
-.wipe-tag{
-  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.32em;
-  text-transform:uppercase;color:var(--glacier);
-  opacity:0;transform:translateY(12px);
-  transition:opacity .6s var(--ease) .5s,transform .6s var(--ease) .5s;
-}
-.wipe.show-brand .wipe-tag{opacity:1;transform:none}
-.wipe.hide-brand .wipe-tag{opacity:0;transform:translateY(-10px);transition-delay:0s}
 
-/* ================= HEADER ================= */
+/* ============ ÉCRAN DE DÉMARRAGE ============ */
+.boot{
+  position:fixed;inset:0;z-index:400;
+  background:linear-gradient(180deg,#5FA8EC,#BDEDF5);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+  transition:opacity .45s ease,visibility 0s linear .45s;
+}
+.boot.off{opacity:0;visibility:hidden}
+.boot .star{animation:bootSpin 2.4s linear infinite}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+.boot-name{font-family:'UnifrakturMaguntia',serif;font-size:clamp(30px,7vw,56px)}
+.boot-file{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:lowercase}
+.boot-bar{
+  width:min(300px,70vw);height:24px;background:#fff;border:var(--bord);
+  padding:3px;display:flex;gap:3px;overflow:hidden;
+}
+.boot-bar i{
+  flex:0 0 16px;background:linear-gradient(180deg,var(--rose),var(--bleu));
+  transform:scaleY(0);animation:seg .12s forwards;
+}
+@keyframes seg{to{transform:scaleY(1)}}
+
+/* ============ HEADER FENÊTRE ============ */
+.frame{position:relative;z-index:2}
 header{
-  position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:16px 26px;
-  background:rgba(4,6,11,.72);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--ligne);
+  position:sticky;top:0;z-index:100;
+  display:grid;grid-template-columns:76px 1fr 76px 76px;
+  border-bottom:var(--bord);
+  background:
+    linear-gradient(180deg,#4D9FE8 0%,#F5D34D 42%,#F58A3D 68%,#F04D4D 100%);
+  height:74px;
 }
-.logo{
-  font-family:'Archivo Black',sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;
-  display:flex;align-items:center;gap:10px;cursor:pointer;
+header>*{
+  display:flex;align-items:center;justify-content:center;
+  border-right:var(--bord);height:100%;
 }
-.logo::before{content:"❄";font-size:13px;color:var(--bleu);display:inline-block;animation:spin 10s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-nav{display:flex;gap:24px;align-items:center}
-nav a{
-  font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
-  position:relative;transition:color .3s;cursor:pointer;
+header>*:last-child{border-right:none}
+.hbtn{transition:transform .15s;cursor:pointer}
+.hbtn:hover{transform:scale(1.12) rotate(-3deg)}
+.hbtn:active{transform:scale(.95)}
+.h-logo{cursor:pointer}
+.h-logo svg{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.h-logo:hover svg{transform:rotate(20deg) scale(1.1)}
+.cart-count-bulle{
+  position:absolute;top:10px;right:8px;
+  min-width:22px;height:22px;padding:0 5px;
+  background:var(--rose);border:2.5px solid var(--noir);border-radius:999px;
+  font-family:'Archivo Black',sans-serif;font-size:11px;
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  transform:scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1);
 }
-nav a::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--glacier);transition:width .35s var(--ease)}
-nav a:hover,nav a.on{color:var(--texte)}
-nav a.on::after{width:100%}
-nav a:hover::after{width:100%}
-.cart-btn{
-  font-family:'IBM Plex Mono',monospace;font-size:12px;
-  border:1px solid var(--ligne);padding:9px 16px;border-radius:999px;
-  transition:all .3s;
-}
-.cart-btn:hover{border-color:var(--bleu);background:rgba(59,130,246,.1)}
-.cart-btn.pulse{animation:pulse .5s var(--ease)}
-@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
-.burger{display:none;font-size:20px;padding:4px 8px;color:var(--texte)}
-@media(max-width:760px){
-  nav a{display:none}
-  .burger{display:block}
-  header{padding:14px 18px}
-}
-.mobile-menu{
-  position:fixed;inset:0;z-index:80;background:rgba(4,6,11,.97);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;
-  opacity:0;pointer-events:none;transition:opacity .3s;
-}
-.mobile-menu.open{opacity:1;pointer-events:auto}
-.mobile-menu a{
-  font-family:'Archivo Black',sans-serif;font-size:26px;text-transform:uppercase;letter-spacing:.04em;
-  cursor:pointer;transition:color .2s;
-}
-.mobile-menu a:hover{color:var(--glacier)}
-.mobile-close{position:absolute;top:20px;right:24px;font-size:26px;color:var(--muted)}
+.cart-count-bulle.vis{transform:scale(1)}
+.cart-cell{position:relative}
 
-/* ================= HERO ================= */
-.hero{
-  min-height:90vh;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;
-  padding:60px 20px 90px;
-  position:relative;z-index:2;
-  border-bottom:1px solid var(--ligne);
+/* ============ BARRE D'ADRESSE ============ */
+.addressbar{
+  position:sticky;top:74px;z-index:99;
+  background:var(--gris);
+  border-bottom:var(--bord);
+  padding:9px 16px;
+  display:flex;align-items:center;gap:12px;
+}
+.addressbar .field-url{
+  flex:1;background:#fff;border:2.5px solid var(--noir);
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.03em;
+  padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.addressbar .go{
+  background:#fff;border:2.5px solid var(--noir);
+  font-family:'Archivo Black',sans-serif;font-size:11px;
+  padding:6px 12px;box-shadow:2px 2px 0 var(--noir);
+  transition:transform .12s,box-shadow .12s;
+}
+.addressbar .go:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--noir)}
+.addressbar .go:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--noir)}
+
+/* ============ MENU ============ */
+.menu-pop{
+  position:fixed;top:86px;left:12px;z-index:150;
+  background:#fff;border:var(--bord);box-shadow:6px 6px 0 rgba(19,19,19,.85);
+  min-width:230px;
+  transform:scale(.9);opacity:0;pointer-events:none;transform-origin:top left;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1),opacity .15s;
+}
+.menu-pop.open{transform:scale(1);opacity:1;pointer-events:auto}
+.menu-pop a{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 18px;border-bottom:2.5px solid var(--noir);
+  font-family:'Archivo Black',sans-serif;font-size:13px;text-transform:uppercase;
+  cursor:pointer;transition:background .15s,padding-left .15s;
+}
+.menu-pop a:last-child{border-bottom:none}
+.menu-pop a:hover{background:var(--ciel2);padding-left:24px}
+.menu-pop a .em{font-size:15px}
+
+/* ============ PAGES ============ */
+.page{display:none}
+.page.active{display:block;animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+
+/* ============ BANDEAU TITRE ============ */
+.bandeau{
+  text-align:center;padding:54px 20px 30px;position:relative;
+}
+.bandeau .goth{
+  font-size:clamp(40px,9vw,96px);line-height:1;
+  text-shadow:3px 3px 0 rgba(255,255,255,.85);
+}
+.bandeau .tag-sticker{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-top:20px;
+  background:#fff;border:var(--bord);box-shadow:var(--ombre);
+  padding:10px 20px;
+  font-family:'Archivo Black',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.06em;
+  transform:rotate(-1.5deg);
+  animation:wobble 4s ease-in-out infinite;
+}
+@keyframes wobble{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.2deg)}}
+.tag-sticker .pastille{
+  width:11px;height:11px;border-radius:50%;background:var(--rose);border:2.5px solid var(--noir);
+  animation:blinkP 1.2s steps(2) infinite;
+}
+@keyframes blinkP{50%{background:var(--bleu)}}
+.stick{position:absolute;pointer-events:none;filter:drop-shadow(2px 3px 0 rgba(19,19,19,.25))}
+.stick.s1{top:26px;left:6vw;animation:floaty 5s ease-in-out infinite}
+.stick.s2{top:60px;right:7vw;animation:floaty 6s ease-in-out infinite reverse}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(6deg)}}
+@media(max-width:700px){.stick{display:none}}
+
+/* ============ FILTRES ============ */
+.filters{
+  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+  padding:8px 20px 34px;
+}
+.filter-btn{
+  background:#fff;border:var(--bord);box-shadow:3px 3px 0 var(--noir);
+  font-family:'Archivo Black',sans-serif;font-size:12px;text-transform:uppercase;
+  padding:10px 22px;transition:transform .12s,box-shadow .12s,background .2s;
+}
+.filter-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--noir)}
+.filter-btn.on{background:linear-gradient(180deg,var(--rose),#FF9ED2);color:#fff;text-shadow:1.5px 1.5px 0 var(--noir)}
+.filter-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--noir)}
+
+/* ============ GRILLE PRODUITS ============ */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:34px;max-width:1240px;margin:0 auto;padding:0 26px 80px;
+}
+.card{
+  position:relative;cursor:pointer;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.card:hover{transform:translateY(-7px) rotate(-.6deg)}
+.card-visual{
+  position:relative;aspect-ratio:1;
+  border-radius:14px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 72%,rgba(255,255,255,.95) 100%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 12px,rgba(255,255,255,0) 12px 34px,rgba(255,255,255,.22) 34px 44px,rgba(255,255,255,0) 44px 74px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.4) 0 12px,rgba(255,255,255,0) 12px 34px,rgba(255,255,255,.22) 34px 44px,rgba(255,255,255,0) 44px 74px),
+    linear-gradient(180deg,#FF7B7B,#F55)
+  ;
+  box-shadow:0 0 0 8px rgba(255,255,255,.85),0 0 26px 10px rgba(255,255,255,.55);
+  display:flex;align-items:center;justify-content:center;
   overflow:hidden;
 }
-.hero::before{
-  content:"";position:absolute;bottom:-40%;left:50%;transform:translateX(-50%);
-  width:110vw;height:80vh;
-  background:radial-gradient(ellipse at center,rgba(59,130,246,.18),transparent 60%);
-  animation:breathe 8s ease-in-out infinite;
-  pointer-events:none;z-index:-1;
-}
-@keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
-.hero-meta{
-  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.26em;
-  text-transform:uppercase;color:var(--glacier);
-  margin-bottom:28px;display:flex;align-items:center;gap:12px;
-  animation:fadeDown 1s var(--ease) both;
-}
-.dot{
-  width:7px;height:7px;border-radius:50%;background:var(--bleu);
-  animation:ping 1.8s ease-out infinite;
-}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(59,130,246,.6)}70%{box-shadow:0 0 0 11px rgba(59,130,246,0)}100%{box-shadow:0 0 0 0 rgba(59,130,246,0)}}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
-h1{
-  font-family:'Archivo Black',sans-serif;font-weight:400;
-  text-transform:uppercase;
-  font-size:clamp(44px,10.5vw,150px);
-  line-height:.98;letter-spacing:-.01em;
-  background:linear-gradient(100deg,#FFFFFF 20%,#A5C8FF 38%,#3B82F6 50%,#A5C8FF 62%,#FFFFFF 80%);
-  background-size:220% auto;
-  -webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;
-  animation:shine 5.5s linear infinite, riseIn 1.2s var(--ease) both .15s;
-}
-@keyframes shine{to{background-position:220% center}}
-@keyframes riseIn{from{opacity:0;transform:translateY(46px) scale(.97)}to{opacity:1;transform:none}}
-.hero-sub{margin-top:26px;max-width:520px;color:var(--muted);font-size:15.5px;animation:riseIn 1.2s var(--ease) both .35s}
-.countdown{margin-top:44px;display:flex;gap:14px;animation:riseIn 1.2s var(--ease) both .5s}
-.cd-box{
-  background:rgba(9,13,22,.8);border:1px solid var(--ligne);border-radius:14px;
-  padding:16px 18px;min-width:84px;backdrop-filter:blur(6px);
-  transition:border-color .3s,transform .3s var(--ease);
-}
-.cd-box:hover{border-color:var(--bleu);transform:translateY(-4px)}
-.cd-num{font-family:'Archivo Black',sans-serif;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
-.cd-num.tick{animation:flipTick .45s var(--ease)}
-@keyframes flipTick{0%{transform:translateY(-10px);opacity:0;color:var(--glacier)}100%{transform:none;opacity:1}}
-.cd-label{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:8px}
-.hero-ctas{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:riseIn 1.2s var(--ease) both .65s}
-.cta{
-  position:relative;overflow:hidden;
-  display:inline-flex;align-items:center;gap:11px;
-  background:var(--bleu);color:#fff;
-  font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  padding:18px 34px;border-radius:999px;
-  transition:transform .3s var(--ease),box-shadow .3s;cursor:pointer;
-}
-.cta::after{
-  content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
-  animation:sweep 3.2s ease-in-out infinite;
-}
-@keyframes sweep{0%,60%{left:-80%}100%{left:130%}}
-.cta:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(59,130,246,.4)}
-.cta.ghost{background:transparent;border:1px solid var(--ligne);color:var(--texte)}
-.cta.ghost::after{display:none}
-.cta.ghost:hover{border-color:var(--glacier)}
-.cta.small{padding:13px 24px;font-size:11px}
-.hero-scroll{
-  position:absolute;bottom:24px;left:50%;
-  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.24em;
-  text-transform:uppercase;color:var(--muted);
-  animation:bob 2.2s ease-in-out infinite;
-}
-@keyframes bob{0%,100%{transform:translate(-50%,0);opacity:.5}50%{transform:translate(-50%,8px);opacity:1}}
-
-/* ================= SECTIONS ================= */
-section{padding:90px 26px;position:relative;z-index:2}
-.wrap{max-width:1240px;margin:0 auto}
-.section-head{
-  display:flex;align-items:flex-end;justify-content:space-between;
-  margin-bottom:44px;flex-wrap:wrap;gap:14px;
-}
-.section-head h2{
-  font-family:'Archivo Black',sans-serif;font-weight:400;
-  text-transform:uppercase;letter-spacing:-.01em;
-  font-size:clamp(28px,4.4vw,50px);line-height:1;
-}
-.section-head h2 b{color:var(--bleu)}
-.section-head .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-
-/* ================= BOUTIQUE ================= */
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.filter-btn{
-  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  border:1px solid var(--ligne);border-radius:999px;padding:10px 20px;color:var(--muted);
-  transition:all .25s;
-}
-.filter-btn:hover{border-color:var(--glacier);color:var(--texte)}
-.filter-btn.on{background:var(--bleu);border-color:var(--bleu);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:20px}
-.card{
-  background:var(--surface);border:1px solid var(--ligne);border-radius:18px;overflow:hidden;
-  display:flex;flex-direction:column;position:relative;
-  transform-style:preserve-3d;transition:border-color .35s,box-shadow .45s;will-change:transform;
-}
-.card:hover{border-color:rgba(59,130,246,.55);box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 40px rgba(59,130,246,.08)}
-.card-visual{
-  aspect-ratio:1/1.06;display:flex;align-items:center;justify-content:center;
-  position:relative;overflow:hidden;
-  background:radial-gradient(circle at 70% 20%,rgba(59,130,246,.1),transparent 55%),linear-gradient(170deg,#0B101C,#0E1526);
-}
-.card-visual svg{width:56%;height:auto;transition:transform .7s var(--ease);filter:drop-shadow(0 8px 24px rgba(59,130,246,.15))}
-.card-visual img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-.card:hover .card-visual svg{transform:scale(1.1) rotate(-1.5deg)}
-.card:hover .card-visual img{transform:scale(1.06)}
-.card-visual .shine{
-  position:absolute;top:0;left:-90%;width:55%;height:100%;
-  background:linear-gradient(100deg,transparent,rgba(165,200,255,.13),transparent);
-  transform:skewX(-14deg);transition:left .8s var(--ease);z-index:3;
-}
-.card:hover .card-visual .shine{left:140%}
-.card-ref{position:absolute;top:16px;left:18px;z-index:2;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--muted);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.card-visual .tee{width:82%;height:auto;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.card:hover .card-visual .tee{transform:scale(1.05) rotate(1deg)}
+.card-visual img.photo{width:100%;height:100%;object-fit:cover;border-radius:14px;transition:transform .4s}
+.card:hover .card-visual img.photo{transform:scale(1.04)}
 .badge{
-  position:absolute;top:13px;right:14px;z-index:2;
-  background:var(--bleu);color:#fff;
-  font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  padding:6px 12px;border-radius:999px;
-  animation:badgeGlow 2.4s ease-in-out infinite;
+  position:absolute;top:12px;left:12px;z-index:3;
+  background:var(--bleu);color:#fff;border:2.5px solid var(--noir);
+  font-family:'Archivo Black',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.05em;
+  padding:5px 11px;box-shadow:2px 2px 0 var(--noir);
+  transform:rotate(-4deg);
 }
-@keyframes badgeGlow{0%,100%{box-shadow:0 0 0 rgba(59,130,246,0)}50%{box-shadow:0 0 18px rgba(59,130,246,.55)}}
-.card-info{padding:20px;border-top:1px solid var(--ligne);display:flex;flex-direction:column;gap:12px;flex:1;background:var(--surface)}
-.card-info h3{font-size:14px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
-.card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
-.price{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--glacier)}
-.add-btn{
-  border:1px solid var(--ligne);border-radius:999px;
-  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  padding:10px 18px;transition:all .3s;
+.badge.rose{background:var(--rose)}
+.card-info{
+  margin-top:16px;
+  background:#fff;border:var(--bord);box-shadow:var(--ombre);
+  padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-.add-btn:hover{border-color:var(--bleu);background:var(--bleu);color:#fff;box-shadow:0 6px 20px rgba(59,130,246,.35)}
-.add-btn.added{background:var(--bleu);border-color:var(--bleu);color:#fff}
-.empty-shop{color:var(--muted);text-align:center;padding:60px 0;font-size:15px}
-.page-head{
-  padding:80px 26px 0;position:relative;z-index:2;text-align:center;
+.card-info .n{font-family:'Archivo Black',sans-serif;font-size:13.5px;text-transform:uppercase;letter-spacing:.02em}
+.card-info .sub{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#777;margin-top:2px;text-transform:uppercase;letter-spacing:.06em}
+.buy-btn{
+  flex-shrink:0;
+  background:linear-gradient(180deg,#5FB2FF,var(--bleu));color:#fff;
+  border:2.5px solid var(--noir);box-shadow:2.5px 2.5px 0 var(--noir);
+  font-family:'Archivo Black',sans-serif;font-size:12px;
+  padding:9px 14px;transition:transform .12s,box-shadow .12s;
 }
-.page-head h1{font-size:clamp(38px,8vw,110px);animation-delay:0s}
-.page-head .sub{color:var(--muted);margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.buy-btn:hover{transform:translate(-1px,-1px);box-shadow:3.5px 3.5px 0 var(--noir)}
+.buy-btn:active{transform:translate(2.5px,2.5px);box-shadow:0 0 0 var(--noir)}
+.empty-shop{
+  text-align:center;padding:50px 20px;font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:14px;
+}
 
-/* ================= STRIP ================= */
-.strip{
-  border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);
-  background:var(--surface);
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  position:relative;z-index:2;
+/* ============ MARQUEE STICKER (bande infos) ============ */
+.infos{
+  border-top:var(--bord);border-bottom:var(--bord);
+  background:#fff;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
 }
-.strip>div{padding:36px 30px;border-right:1px solid var(--ligne);transition:background .4s}
-.strip>div:hover{background:var(--surface2)}
-.strip>div:last-child{border-right:none}
-.strip .ic{font-size:18px;color:var(--bleu);display:block;margin-bottom:12px}
-.strip h4{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
-.strip p{font-size:13.5px;color:var(--muted)}
+.infos>div{
+  padding:26px 24px;border-right:2.5px solid var(--noir);
+  display:flex;gap:14px;align-items:flex-start;
+}
+.infos>div:last-child{border-right:none}
+@media(max-width:700px){.infos>div{border-right:none;border-bottom:2.5px solid var(--noir)}.infos>div:last-child{border-bottom:none}}
+.infos .em{font-size:22px;line-height:1.2}
+.infos h4{font-family:'Archivo Black',sans-serif;font-size:12.5px;text-transform:uppercase;margin-bottom:4px}
+.infos p{font-size:12.5px;color:#555}
 
-/* ================= SOCIAL / CONTACT ================= */
-.social-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-bottom:36px}
-.social-tile{
-  aspect-ratio:1;border-radius:14px;border:1px solid var(--ligne);background:var(--surface);
+/* ============ CONTACT ============ */
+.contact-sec{padding:70px 26px 90px}
+.window{
+  max-width:640px;margin:0 auto;
+  background:#fff;border:var(--bord);box-shadow:8px 8px 0 rgba(19,19,19,.85);
+}
+.window-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-bottom:var(--bord);
+  background:linear-gradient(90deg,#4D9FE8,#F5D34D 45%,#F58A3D 70%,#F04D4D);
+}
+.window-bar .t{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;
+  color:#fff;text-shadow:1.5px 1.5px 0 var(--noir);text-transform:lowercase;
+}
+.window-dots{display:flex;gap:7px}
+.window-dots i{
+  width:16px;height:16px;background:#fff;border:2.5px solid var(--noir);
   display:flex;align-items:center;justify-content:center;
-  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-  transition:transform .4s var(--ease),border-color .3s,color .3s,box-shadow .4s;
+  font-style:normal;font-family:'Archivo Black',sans-serif;font-size:9px;line-height:1;
 }
-.social-tile:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--bleu);color:var(--glacier);box-shadow:0 14px 34px rgba(59,130,246,.15)}
-.social-links{display:flex;gap:14px;flex-wrap:wrap}
-.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start}
-@media(max-width:860px){.contact-grid{grid-template-columns:1fr;gap:36px}}
-.contact-left p{color:var(--muted);font-size:15px;max-width:380px;margin-top:16px}
-.contact-mail{
-  font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--glacier);
-  margin-top:26px;display:inline-block;border-bottom:1px solid rgba(165,200,255,.3);padding-bottom:3px;transition:border-color .3s;
+.window-body{padding:26px 24px}
+.field{margin-bottom:16px}
+.field label{
+  display:block;font-family:'Archivo Black',sans-serif;font-size:10.5px;text-transform:uppercase;
+  letter-spacing:.08em;margin-bottom:7px;
 }
-.contact-mail:hover{border-color:var(--glacier)}
-.field{margin-bottom:18px}
-.field label{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .field input,.field textarea,.field select{
-  width:100%;padding:15px 17px;font-family:'Archivo',sans-serif;font-size:15px;
-  background:var(--surface);border:1px solid var(--ligne);border-radius:12px;
-  color:var(--texte);outline:none;transition:border-color .3s,box-shadow .3s;resize:vertical;
+  width:100%;padding:12px 14px;
+  font-family:'Archivo',sans-serif;font-size:14.5px;
+  background:#fff;border:2.5px solid var(--noir);
+  outline:none;resize:vertical;transition:box-shadow .15s;
 }
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--bleu);box-shadow:0 0 0 3px rgba(59,130,246,.16)}
-.field ::placeholder{color:#38415A}
-.field select{appearance:none}
+.field input:focus,.field textarea:focus,.field select:focus{box-shadow:3px 3px 0 var(--bleu)}
+.field ::placeholder{color:#AAA}
+.big-btn{
+  background:linear-gradient(180deg,#FF9ED2,var(--rose));color:#fff;
+  border:var(--bord);box-shadow:var(--ombre);
+  font-family:'Archivo Black',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.05em;
+  padding:14px 28px;transition:transform .12s,box-shadow .12s;
+  text-shadow:1.5px 1.5px 0 var(--noir);
+}
+.big-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--noir)}
+.big-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--noir)}
+.big-btn.bleu{background:linear-gradient(180deg,#5FB2FF,var(--bleu))}
+.contact-mail-line{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;margin-top:16px;
+}
+.contact-mail-line a{border-bottom:2px solid var(--noir)}
 
-/* ================= ADMIN ================= */
-.admin-wrap{max-width:920px;margin:0 auto;position:relative;z-index:2}
-.admin-login{max-width:400px;margin:60px auto;text-align:center}
-.admin-panel{display:none}
-.admin-panel.on{display:block}
-.admin-card{
-  background:var(--surface);border:1px solid var(--ligne);border-radius:18px;
-  padding:26px;margin-bottom:22px;
-}
-.admin-card h3{
-  font-family:'Archivo Black',sans-serif;font-weight:400;font-size:16px;
-  text-transform:uppercase;letter-spacing:.08em;margin-bottom:20px;
-  display:flex;align-items:center;gap:10px;
-}
-.admin-card h3::before{content:"";width:22px;height:2px;background:var(--bleu)}
-.admin-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:640px){.admin-row{grid-template-columns:1fr}}
-.admin-list-item{
-  display:flex;align-items:center;gap:14px;
-  padding:13px 0;border-bottom:1px solid var(--ligne);
-}
-.admin-list-item:last-child{border-bottom:none}
-.admin-thumb{
-  width:52px;height:52px;border-radius:10px;background:var(--surface2);
-  border:1px solid var(--ligne);overflow:hidden;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-}
-.admin-thumb img{width:100%;height:100%;object-fit:cover}
-.admin-thumb svg{width:60%}
-.admin-item-info{flex:1;min-width:0}
-.admin-item-info .n{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.admin-item-info .r{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px}
-.mini-btn{
-  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
-  border:1px solid var(--ligne);border-radius:8px;padding:8px 13px;transition:all .2s;flex-shrink:0;
-}
-.mini-btn:hover{border-color:var(--glacier);color:var(--glacier)}
-.mini-btn.danger:hover{border-color:var(--rouge);color:var(--rouge)}
-.admin-note{
-  font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);
-  line-height:1.7;padding:14px 16px;border:1px dashed var(--ligne);border-radius:12px;margin-top:8px;
-}
-.upload-zone{
-  border:1px dashed var(--ligne);border-radius:12px;padding:20px;text-align:center;
-  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);
-  cursor:pointer;transition:border-color .25s,color .25s;
-}
-.upload-zone:hover{border-color:var(--bleu);color:var(--glacier)}
-.upload-zone img{max-width:110px;border-radius:8px;margin-top:10px}
-
-/* ================= FOOTER ================= */
+/* ============ FOOTER ============ */
 footer{
-  background:var(--surface);border-top:1px solid var(--ligne);
-  padding:70px 26px 34px;overflow:hidden;position:relative;z-index:2;
+  border-top:var(--bord);
+  background:
+    linear-gradient(180deg,#4D9FE8 0%,#F5D34D 42%,#F58A3D 68%,#F04D4D 100%);
+  padding:44px 26px 30px;text-align:center;position:relative;z-index:2;
 }
-.footer-title{
-  font-family:'Archivo Black',sans-serif;font-weight:400;
-  text-transform:uppercase;letter-spacing:-.01em;
-  font-size:clamp(30px,8.2vw,112px);line-height:.98;
-  color:transparent;-webkit-text-stroke:1px rgba(110,122,148,.35);
-  margin-bottom:46px;white-space:nowrap;transition:-webkit-text-stroke-color .4s;
+.footer-goth{
+  font-family:'UnifrakturMaguntia',serif;
+  font-size:clamp(30px,6.5vw,64px);color:#fff;text-shadow:3px 3px 0 var(--noir);
+  margin-bottom:22px;
 }
-.footer-title:hover{-webkit-text-stroke-color:rgba(165,200,255,.75)}
-.footer-cols{
-  display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;
-  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;
+.footer-links{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px;
 }
-.footer-cols a{transition:color .3s;cursor:pointer}
-.footer-cols a:hover{color:var(--texte)}
-.footer-cols .col{display:flex;flex-direction:column;gap:10px}
+.footer-links a{
+  background:#fff;border:2.5px solid var(--noir);box-shadow:2.5px 2.5px 0 var(--noir);
+  font-family:'Archivo Black',sans-serif;font-size:11px;text-transform:uppercase;
+  padding:8px 16px;cursor:pointer;transition:transform .12s,box-shadow .12s;
+}
+.footer-links a:hover{transform:translate(-1px,-1px);box-shadow:3.5px 3.5px 0 var(--noir)}
+footer .cc{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;text-shadow:1.5px 1.5px 0 var(--noir);
+}
 
-/* ================= PANIER ================= */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:90;opacity:0;pointer-events:none;transition:opacity .3s}
+/* ============ PANIER (fenêtre OS) ============ */
+.overlay{position:fixed;inset:0;background:rgba(19,19,19,.45);z-index:180;opacity:0;pointer-events:none;transition:opacity .25s}
 .overlay.open{opacity:1;pointer-events:auto}
 .drawer{
-  position:fixed;top:0;right:0;height:100%;width:min(420px,92vw);z-index:100;
-  background:var(--surface);border-left:1px solid var(--ligne);
-  transform:translateX(100%);transition:transform .5s var(--ease);
+  position:fixed;top:0;right:0;height:100%;width:min(430px,94vw);z-index:190;
+  background:#fff;border-left:var(--bord);
+  transform:translateX(105%);transition:transform .4s cubic-bezier(.34,1.2,.5,1);
   display:flex;flex-direction:column;
 }
 .drawer.open{transform:translateX(0)}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:24px;border-bottom:1px solid var(--ligne)}
-.drawer-head h3{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.1em;font-size:16px}
-.close-btn{font-size:20px;line-height:1;padding:4px 8px;color:var(--muted);transition:color .2s,transform .35s}
-.close-btn:hover{color:var(--texte);transform:rotate(90deg)}
-.drawer-items{flex:1;overflow-y:auto;padding:24px}
+.drawer .window-bar{border-bottom:var(--bord)}
+.drawer-items{flex:1;overflow-y:auto;padding:20px}
 .drawer-item{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:15px 0;border-bottom:1px solid var(--ligne);gap:12px;
-  animation:slideIn .45s var(--ease);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  border:2.5px solid var(--noir);box-shadow:3px 3px 0 rgba(19,19,19,.2);
+  padding:13px 15px;margin-bottom:12px;
+  animation:cartPop .3s cubic-bezier(.34,1.56,.64,1);
 }
-@keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
-.drawer-item .n{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.drawer-item .r{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-top:3px}
-.qty{display:flex;align-items:center;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:13px}
-.qty button{width:28px;height:28px;border:1px solid var(--ligne);border-radius:8px;font-size:15px;transition:all .2s}
-.qty button:hover{border-color:var(--bleu);color:var(--glacier)}
-.empty-msg{color:var(--muted);font-size:14px;text-align:center;margin-top:50px}
-.drawer-foot{padding:24px;border-top:1px solid var(--ligne)}
-.total-row{display:flex;justify-content:space-between;margin-bottom:16px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--glacier)}
-.checkout{
-  width:100%;background:var(--bleu);color:#fff;
-  font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  padding:18px;border-radius:999px;position:relative;overflow:hidden;
-  transition:box-shadow .3s,transform .3s;
+@keyframes cartPop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.drawer-item .n{font-family:'Archivo Black',sans-serif;font-size:12.5px;text-transform:uppercase}
+.drawer-item .r{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#777;margin-top:2px}
+.qty{display:flex;align-items:center;gap:10px;font-family:'Archivo Black',sans-serif;font-size:13px}
+.qty button{
+  width:27px;height:27px;background:#fff;border:2.5px solid var(--noir);
+  font-family:'Archivo Black',sans-serif;font-size:13px;line-height:1;
+  box-shadow:2px 2px 0 var(--noir);transition:transform .1s,box-shadow .1s;
 }
-.checkout::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);animation:sweep 3s ease-in-out infinite}
-.checkout:hover{box-shadow:0 12px 32px rgba(59,130,246,.4);transform:translateY(-2px)}
-.checkout-note{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--muted);text-align:center;margin-top:12px;letter-spacing:.06em}
+.qty button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--noir)}
+.qty button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--noir)}
+.empty-msg{
+  text-align:center;margin-top:46px;
+  font-family:'Archivo Black',sans-serif;font-size:13px;text-transform:uppercase;color:#999;
+}
+.drawer-foot{padding:18px 20px 22px;border-top:var(--bord);background:var(--gris)}
+.total-row{
+  display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;
+  font-family:'Archivo Black',sans-serif;font-size:15px;text-transform:uppercase;
+}
+.total-row .val{font-size:20px}
+.checkout-note{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#555;margin-top:10px}
+
+/* ============ TOAST (boîte de dialogue) ============ */
 .toast{
-  position:fixed;bottom:28px;left:50%;transform:translate(-50%,90px);
-  background:var(--texte);color:var(--noir);
-  font-size:12px;font-weight:600;letter-spacing:.08em;
-  padding:13px 26px;border-radius:999px;z-index:120;
-  box-shadow:0 12px 34px rgba(0,0,0,.5);
-  transition:transform .45s var(--ease);pointer-events:none;
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,120px) rotate(-1deg);
+  background:#fff;border:var(--bord);box-shadow:5px 5px 0 rgba(19,19,19,.8);
+  font-family:'Archivo Black',sans-serif;font-size:12px;text-transform:uppercase;
+  padding:14px 24px;z-index:300;
+  display:flex;align-items:center;gap:12px;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none;
 }
-.toast.show{transform:translate(-50%,0)}
-:focus-visible{outline:2px solid var(--bleu);outline-offset:3px}
+.toast.show{transform:translate(-50%,0) rotate(-1deg)}
+.toast .em{font-size:16px}
+
+/* ============ ADMIN ============ */
+.admin-sec{padding:50px 26px 90px}
+.admin-window{max-width:760px;margin:0 auto 24px}
+.admin-list-item{
+  display:flex;align-items:center;gap:14px;
+  border-bottom:2.5px solid var(--noir);padding:13px 0;
+}
+.admin-list-item:last-child{border-bottom:none}
+.admin-thumb{
+  width:56px;height:56px;flex-shrink:0;overflow:hidden;
+  border:2.5px solid var(--noir);
+  background:linear-gradient(180deg,#FF7B7B,#F55);
+  display:flex;align-items:center;justify-content:center;
+}
+.admin-thumb img{width:100%;height:100%;object-fit:cover}
+.admin-thumb svg{width:85%}
+.admin-item-info{flex:1;min-width:0}
+.admin-item-info .n{font-family:'Archivo Black',sans-serif;font-size:12.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-item-info .r{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#777;margin-top:2px}
+.mini-btn{
+  background:#fff;border:2.5px solid var(--noir);box-shadow:2px 2px 0 var(--noir);
+  font-family:'Archivo Black',sans-serif;font-size:10px;text-transform:uppercase;
+  padding:7px 12px;flex-shrink:0;transition:transform .1s,box-shadow .1s;
+}
+.mini-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--noir)}
+.mini-btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--noir)}
+.mini-btn.danger{background:#FFD9D9}
+.admin-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.admin-row{grid-template-columns:1fr}}
+.admin-note{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;color:#555;line-height:1.8;
+  border:2.5px dashed var(--noir);padding:14px;margin-top:18px;background:#FFFDF2;
+}
+.upload-zone{
+  border:2.5px dashed var(--noir);padding:20px;text-align:center;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:#555;
+  cursor:pointer;transition:background .2s;background:#F7FBFF;
+}
+.upload-zone:hover{background:var(--ciel2)}
+.upload-zone img{max-width:110px;border:2.5px solid var(--noir);margin-top:12px}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
 </style>
 </head>
 <body>
 
-<canvas id="snow"></canvas>
-
-<div class="wipe" id="wipe" aria-hidden="true">
-  <div class="layer layer1"></div>
-  <div class="layer layer2"></div>
-  <div class="wipe-brand">
-    <div class="wipe-flake">❄</div>
-    <div class="wipe-word" id="wipe-word"></div>
-    <div class="wipe-line"></div>
-    <div class="wipe-tag">Séries limitées — Imprimé en France</div>
-  </div>
+<!-- ÉCRAN DE DÉMARRAGE -->
+<div class="boot" id="boot">
+  <svg class="star" width="86" height="86" viewBox="0 0 100 100">
+    <path d="M50 2 58 26 76 8 72 33 97 28 78 46 100 55 76 62 90 84 65 74 62 100 50 77 38 100 35 74 10 84 24 62 0 55 22 46 3 28 28 33 24 8 42 26Z" fill="#131313" stroke="#fff" stroke-width="3"/>
+    <ellipse cx="50" cy="52" rx="16" ry="10" fill="#fff"/>
+    <circle cx="50" cy="52" r="5" fill="#131313"/>
+  </svg>
+  <div class="boot-name">Froid de Novembre</div>
+  <div class="boot-bar" id="boot-bar"></div>
+  <div class="boot-file">froiddenovembre.exe — chargement…</div>
 </div>
+
+<div class="frame">
 
 <header>
-  <span class="logo" onclick="go('home')">Froid de Novembre</span>
-  <nav>
-    <a data-page="home" onclick="go('home')">Accueil</a>
-    <a data-page="shop" onclick="go('shop')">Boutique</a>
-    <a onclick="go('home','#social')">Social</a>
-    <a onclick="go('home','#contact')">Contact</a>
-    <button class="cart-btn" id="cart-btn" onclick="toggleCart(true)">Panier · <span id="cart-count">0</span></button>
-    <button class="burger" onclick="toggleMenu(true)" aria-label="Menu">☰</button>
-  </nav>
+  <span class="hbtn" onclick="toggleMenu()" aria-label="Menu">
+    <svg width="42" height="34" viewBox="0 0 46 36"><rect x="2" y="2" width="42" height="32" rx="3" fill="#fff" stroke="#131313" stroke-width="4"/><line x1="10" y1="14" x2="36" y2="14" stroke="#131313" stroke-width="4"/><line x1="10" y1="23" x2="36" y2="23" stroke="#131313" stroke-width="4"/></svg>
+  </span>
+  <span class="h-logo" onclick="go('home')" aria-label="Accueil">
+    <svg width="62" height="62" viewBox="0 0 100 100">
+      <path d="M50 2 58 26 76 8 72 33 97 28 78 46 100 55 76 62 90 84 65 74 62 100 50 77 38 100 35 74 10 84 24 62 0 55 22 46 3 28 28 33 24 8 42 26Z" fill="#131313" stroke="#fff" stroke-width="4"/>
+      <ellipse cx="50" cy="52" rx="16" ry="10" fill="#fff"/>
+      <circle cx="50" cy="52" r="5" fill="#131313"/>
+    </svg>
+  </span>
+  <span class="hbtn" onclick="showToast('👤','Espace client — dispo à la mise en ligne')" aria-label="Espace client">
+    <svg width="40" height="40" viewBox="0 0 48 48"><path d="M12 6l5 7M36 6l-5 7" stroke="#131313" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="19" r="11" fill="#fff" stroke="#131313" stroke-width="3.5"/><circle cx="20" cy="18" r="1.8" fill="#131313"/><circle cx="28" cy="18" r="1.8" fill="#131313"/><path d="M20 23q4 3 8 0" stroke="#131313" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M10 44q0-12 14-12t14 12" fill="#FFE1EE" stroke="#131313" stroke-width="3.5"/></svg>
+  </span>
+  <span class="hbtn cart-cell" onclick="toggleCart(true)" aria-label="Panier">
+    <svg width="40" height="40" viewBox="0 0 48 48"><path d="M15 18v-4a9 9 0 0 1 18 0v4" fill="none" stroke="#131313" stroke-width="3.5"/><path d="M9 18h30l-3 24H12Z" fill="#fff" stroke="#131313" stroke-width="3.5" stroke-linejoin="round"/></svg>
+    <span class="cart-count-bulle" id="cart-count">0</span>
+  </span>
 </header>
 
-<div class="mobile-menu" id="mobile-menu">
-  <button class="mobile-close" onclick="toggleMenu(false)" aria-label="Fermer">✕</button>
-  <a onclick="toggleMenu(false);go('home')">Accueil</a>
-  <a onclick="toggleMenu(false);go('shop')">Boutique</a>
-  <a onclick="toggleMenu(false);go('home','#social')">Social</a>
-  <a onclick="toggleMenu(false);go('home','#contact')">Contact</a>
-  <a onclick="toggleMenu(false);toggleCart(true)">Panier</a>
+<div class="addressbar">
+  <div class="field-url" id="url-bar">https://froiddenovembre.com/boutique</div>
+  <button class="go" onclick="showToast('★','Tu y es déjà')">GO</button>
 </div>
 
-<!-- ================================================= PAGE ACCUEIL -->
+<div class="menu-pop" id="menu-pop">
+  <a onclick="closeMenu();go('home')"><span class="em">🏠</span> Boutique</a>
+  <a onclick="closeMenu();go('home','#contact')"><span class="em">✉</span> Contact</a>
+  <a onclick="closeMenu();toggleCart(true)"><span class="em">🛍</span> Panier</a>
+  <a onclick="closeMenu();go('admin')"><span class="em">🔧</span> Atelier</a>
+</div>
+
+<!-- ================================ PAGE BOUTIQUE -->
 <div class="page active" id="page-home">
 
-  <section class="hero" id="top" style="padding-top:40px">
-    <p class="hero-meta"><span class="dot"></span> Drop 01 — En ligne maintenant</p>
-    <h1>Froid de<br>Novembre</h1>
-    <p class="hero-sub">Illustrations, tee-shirts &amp; prints. Dessinés à la main, tirés en séries limitées, imprimés en France.</p>
-    <div class="countdown" aria-label="Prochain drop dans">
-      <div class="cd-box"><div class="cd-num" id="cd-j">--</div><div class="cd-label">Jours</div></div>
-      <div class="cd-box"><div class="cd-num" id="cd-h">--</div><div class="cd-label">Heures</div></div>
-      <div class="cd-box"><div class="cd-num" id="cd-m">--</div><div class="cd-label">Min</div></div>
-      <div class="cd-box"><div class="cd-num" id="cd-s">--</div><div class="cd-label">Sec</div></div>
-    </div>
-    <p class="mono" style="margin-top:14px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);animation:riseIn 1.2s var(--ease) both .58s" id="next-drop-label">Prochain drop — Drop 02</p>
-    <div class="hero-ctas">
-      <button class="cta" onclick="go('shop')">Voir la boutique →</button>
-      <button class="cta ghost" onclick="go('home','#contact')">Contact</button>
-    </div>
-    <span class="hero-scroll">Scroll ↓</span>
-  </section>
-
-  <section id="apercu">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2>Drop <b>01</b></h2>
-        <span class="tag">Sélection — quantités limitées</span>
-      </div>
-      <div class="grid" id="home-grid"></div>
-      <div style="text-align:center;margin-top:44px" class="reveal">
-        <button class="cta ghost" onclick="go('shop')">Toute la boutique →</button>
-      </div>
-    </div>
-  </section>
-
-  <div class="strip">
-    <div class="reveal"><span class="ic">❄</span><h4>Paiement sécurisé</h4><p>CB, Apple Pay &amp; PayPal via une plateforme certifiée.</p></div>
-    <div class="reveal" style="transition-delay:.08s"><span class="ic">❄</span><h4>Espace client</h4><p>Suivi de commande, historique et adresses enregistrées.</p></div>
-    <div class="reveal" style="transition-delay:.16s"><span class="ic">❄</span><h4>Livraison France</h4><p>Expédition sous 48h, partout en France.</p></div>
-    <div class="reveal" style="transition-delay:.24s"><span class="ic">❄</span><h4>Séries limitées</h4><p>Une fois un visuel épuisé, il ne revient pas.</p></div>
+  <div class="bandeau">
+    <svg class="stick s1" width="54" height="54" viewBox="0 0 100 100"><path d="M50 2 58 26 76 8 72 33 97 28 78 46 100 55 76 62 90 84 65 74 62 100 50 77 38 100 35 74 10 84 24 62 0 55 22 46 3 28 28 33 24 8 42 26Z" fill="#131313" stroke="#fff" stroke-width="4"/></svg>
+    <svg class="stick s2" width="44" height="44" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FF7EC2" stroke="#131313" stroke-width="6"/><circle cx="38" cy="44" r="5" fill="#131313"/><circle cx="62" cy="44" r="5" fill="#131313"/><path d="M36 62q14 10 28 0" stroke="#131313" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    <div class="goth">Froid de Novembre</div>
+    <div class="tag-sticker"><span class="pastille"></span> Drop 01 — Séries limitées — Imprimé en France</div>
   </div>
 
-  <section id="social">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2>@froid<b>denovembre</b></h2>
-        <span class="tag">Instagram · TikTok</span>
-      </div>
-      <div class="social-grid">
-        <div class="social-tile reveal">Post 01</div>
-        <div class="social-tile reveal" style="transition-delay:.05s">Post 02</div>
-        <div class="social-tile reveal" style="transition-delay:.1s">Post 03</div>
-        <div class="social-tile reveal" style="transition-delay:.15s">Post 04</div>
-        <div class="social-tile reveal" style="transition-delay:.2s">Post 05</div>
-        <div class="social-tile reveal" style="transition-delay:.25s">Post 06</div>
-      </div>
-      <div class="social-links reveal">
-        <a class="cta ghost" href="https://instagram.com/froiddenovembre" target="_blank" rel="noopener">Instagram ↗</a>
-        <a class="cta ghost" href="https://tiktok.com/@froiddenovembre" target="_blank" rel="noopener">TikTok ↗</a>
-      </div>
-    </div>
-  </section>
+  <div class="filters">
+    <button class="filter-btn on" onclick="setFilter('all',this)">Tout</button>
+    <button class="filter-btn" onclick="setFilter('tee',this)">Tee-shirts</button>
+    <button class="filter-btn" onclick="setFilter('print',this)">Prints</button>
+  </div>
 
-  <section id="contact">
-    <div class="wrap contact-grid">
-      <div class="contact-left reveal">
-        <div class="section-head" style="margin-bottom:0"><h2>Contact</h2></div>
-        <p>Commande, collaboration, question sur un drop — réponse sous 24 à 48h.</p>
-        <a class="contact-mail" href="mailto:froiddenovembre@gmail.com">froiddenovembre@gmail.com</a>
+  <div class="grid" id="shop-grid"></div>
+  <p class="empty-shop" id="shop-empty" style="display:none">Rien ici pour l'instant…</p>
+
+  <div class="infos">
+    <div><span class="em">💳</span><div><h4>Paiement sécurisé</h4><p>CB, Apple Pay &amp; PayPal via une plateforme certifiée.</p></div></div>
+    <div><span class="em">📦</span><div><h4>Expédition 48h</h4><p>Partout en France, emballage soigné.</p></div></div>
+    <div><span class="em">⭐</span><div><h4>Séries limitées</h4><p>Une fois épuisé, un visuel ne revient jamais.</p></div></div>
+    <div><span class="em">👤</span><div><h4>Espace client</h4><p>Suivi de commande &amp; historique.</p></div></div>
+  </div>
+
+  <section class="contact-sec" id="contact">
+    <div class="window">
+      <div class="window-bar">
+        <span class="t">contact.exe</span>
+        <span class="window-dots"><i>_</i><i>□</i><i>✕</i></span>
       </div>
-      <div class="reveal" style="transition-delay:.1s">
-        <div class="field"><label for="c-name">Nom</label><input id="c-name" type="text" placeholder="Votre nom"></div>
-        <div class="field"><label for="c-mail">E-mail</label><input id="c-mail" type="email" placeholder="vous@mail.com"></div>
-        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" rows="5" placeholder="Votre message…"></textarea></div>
-        <button class="cta" onclick="sendContact()">Envoyer →</button>
+      <div class="window-body">
+        <div class="field"><label for="c-name">Nom</label><input id="c-name" type="text" placeholder="Ton nom"></div>
+        <div class="field"><label for="c-mail">E-mail</label><input id="c-mail" type="email" placeholder="toi@mail.com"></div>
+        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" rows="4" placeholder="Commande, collab, question…"></textarea></div>
+        <button class="big-btn" onclick="sendContact()">Envoyer ✉</button>
+        <p class="contact-mail-line">ou direct : <a href="mailto:froiddenovembre@gmail.com">froiddenovembre@gmail.com</a></p>
       </div>
     </div>
   </section>
 
 </div>
 
-<!-- ================================================= PAGE BOUTIQUE -->
-<div class="page" id="page-shop">
-  <div class="page-head">
-    <h1>Boutique</h1>
-    <p class="sub">Drop 01 — Tee-shirts &amp; prints en séries limitées</p>
-  </div>
-  <section>
-    <div class="wrap">
-      <div class="filters">
-        <button class="filter-btn on" data-f="all" onclick="setFilter('all',this)">Tout</button>
-        <button class="filter-btn" data-f="tee" onclick="setFilter('tee',this)">Tee-shirts</button>
-        <button class="filter-btn" data-f="print" onclick="setFilter('print',this)">Prints</button>
-      </div>
-      <div class="grid" id="shop-grid"></div>
-      <p class="empty-shop" id="shop-empty" style="display:none">Aucun article dans cette catégorie pour l'instant.</p>
-    </div>
-  </section>
-</div>
-
-<!-- ================================================= PAGE ADMIN -->
+<!-- ================================ PAGE ADMIN -->
 <div class="page" id="page-admin">
-  <div class="page-head">
-    <h1>Admin</h1>
-    <p class="sub">Gestion de la boutique</p>
+  <div class="bandeau">
+    <div class="goth" style="font-size:clamp(34px,7vw,70px)">L'Atelier</div>
+    <div class="tag-sticker">Espace privé — gestion de la boutique</div>
   </div>
 
-  <section style="padding-top:40px">
-    <div class="admin-wrap">
+  <div class="admin-sec">
 
-      <!-- LOGIN -->
-      <div class="admin-login" id="admin-login">
+    <div class="window admin-window" id="admin-login">
+      <div class="window-bar"><span class="t">connexion.exe</span><span class="window-dots"><i>_</i><i>□</i><i>✕</i></span></div>
+      <div class="window-body">
         <div class="field">
           <label for="admin-pass">Mot de passe</label>
           <input id="admin-pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')adminLogin()">
         </div>
-        <button class="cta" onclick="adminLogin()">Entrer →</button>
-        <p class="admin-note" style="margin-top:20px;text-align:left">Mot de passe par défaut : <b>novembre</b> (modifiable une fois connecté).<br>⚠ Version démo : ce mot de passe est côté navigateur, il ne protège rien de sensible. Sur le vrai site, l'admin sera géré par la plateforme e-commerce (Shopify) avec une vraie authentification.</p>
+        <button class="big-btn bleu" onclick="adminLogin()">Entrer →</button>
+        <p class="admin-note">Mot de passe par défaut : <b>novembre</b> (modifiable une fois connecté).<br>⚠ Démo : protection côté navigateur uniquement. Sur le vrai site, l'admin sera géré par la plateforme e-commerce (vraie authentification).</p>
       </div>
+    </div>
 
-      <!-- PANEL -->
-      <div class="admin-panel" id="admin-panel">
+    <div style="display:none" id="admin-panel">
 
-        <div class="admin-card">
-          <h3>Ajouter un article</h3>
+      <div class="window admin-window">
+        <div class="window-bar"><span class="t">ajouter-article.exe</span><span class="window-dots"><i>_</i><i>□</i><i>✕</i></span></div>
+        <div class="window-body">
           <div class="admin-row">
-            <div class="field"><label>Nom</label><input id="p-name" type="text" placeholder="Tee — Nom du visuel"></div>
+            <div class="field"><label>Nom</label><input id="p-name" type="text" placeholder="Tee — FL Studio Addict"></div>
             <div class="field"><label>Prix (€)</label><input id="p-price" type="number" min="0" step="0.5" placeholder="35"></div>
           </div>
           <div class="admin-row">
             <div class="field">
               <label>Type</label>
-              <select id="p-type">
-                <option value="tee">Tee-shirt</option>
-                <option value="print">Print</option>
-              </select>
+              <select id="p-type"><option value="tee">Tee-shirt</option><option value="print">Print</option></select>
             </div>
             <div class="field">
-              <label>Badge (optionnel)</label>
-              <select id="p-badge">
-                <option value="">Aucun</option>
-                <option value="Nouveau">Nouveau</option>
-                <option value="Limité">Limité</option>
-                <option value="Dernières pièces">Dernières pièces</option>
-              </select>
+              <label>Badge</label>
+              <select id="p-badge"><option value="">Aucun</option><option value="Nouveau">Nouveau</option><option value="Limité">Limité</option><option value="Dernières pièces">Dernières pièces</option></select>
             </div>
           </div>
           <div class="field">
             <label>Photo</label>
-            <div class="upload-zone" id="upload-zone" onclick="document.getElementById('p-img').click()">
-              Clique pour ajouter une photo (jpg/png)<br><span style="opacity:.6">sans photo, un visuel flocon sera affiché</span>
+            <div class="upload-zone" onclick="document.getElementById('p-img').click()">
+              Clique pour ajouter une photo (jpg/png)<br><span style="opacity:.6">sans photo → mockup tee dessiné</span>
               <div id="upload-preview"></div>
             </div>
             <input id="p-img" type="file" accept="image/*" style="display:none" onchange="previewImg(this)">
           </div>
-          <button class="cta small" onclick="addProduct()">Ajouter à la boutique →</button>
-          <button class="cta small ghost" id="cancel-edit" style="display:none;margin-left:10px" onclick="cancelEdit()">Annuler</button>
+          <button class="big-btn bleu" id="save-btn" onclick="addProduct()">Ajouter →</button>
+          <button class="mini-btn" id="cancel-edit" style="display:none;margin-left:12px" onclick="cancelEdit()">Annuler</button>
         </div>
-
-        <div class="admin-card">
-          <h3>Articles en boutique (<span id="admin-count">0</span>)</h3>
-          <div id="admin-list"></div>
-        </div>
-
-        <div class="admin-card">
-          <h3>Prochain drop (compte à rebours)</h3>
-          <div class="admin-row">
-            <div class="field"><label>Date &amp; heure</label><input id="drop-date" type="datetime-local"></div>
-            <div class="field"><label>Nom du drop</label><input id="drop-name" type="text" placeholder="Drop 02"></div>
-          </div>
-          <button class="cta small" onclick="saveDrop()">Enregistrer →</button>
-        </div>
-
-        <div class="admin-card">
-          <h3>Mot de passe admin</h3>
-          <div class="field"><label>Nouveau mot de passe</label><input id="new-pass" type="text" placeholder="Nouveau mot de passe"></div>
-          <button class="cta small" onclick="changePass()">Changer →</button>
-        </div>
-
-        <button class="mini-btn" onclick="adminLogout()">Se déconnecter</button>
       </div>
 
+      <div class="window admin-window">
+        <div class="window-bar"><span class="t">articles.exe (<span id="admin-count">0</span>)</span><span class="window-dots"><i>_</i><i>□</i><i>✕</i></span></div>
+        <div class="window-body" id="admin-list"></div>
+      </div>
+
+      <div class="window admin-window">
+        <div class="window-bar"><span class="t">mot-de-passe.exe</span><span class="window-dots"><i>_</i><i>□</i><i>✕</i></span></div>
+        <div class="window-body">
+          <div class="field"><label>Nouveau mot de passe</label><input id="new-pass" type="text" placeholder="Nouveau mot de passe"></div>
+          <button class="big-btn bleu" onclick="changePass()">Changer →</button>
+        </div>
+      </div>
+
+      <div style="text-align:center"><button class="mini-btn" onclick="adminLogout()">Se déconnecter</button></div>
     </div>
-  </section>
+
+  </div>
 </div>
 
 <footer>
-  <div class="footer-title">Froid de Novembre</div>
-  <div class="footer-cols">
-    <div class="col">
-      <span>© 2026 Froid de Novembre</span>
-      <span>Illustrations · Tee-shirts · Prints</span>
-    </div>
-    <div class="col">
-      <a onclick="go('shop')">Boutique</a>
-      <a onclick="go('home','#contact')">Contact</a>
-      <a href="mailto:froiddenovembre@gmail.com">E-mail</a>
-    </div>
-    <div class="col">
-      <a href="https://instagram.com/froiddenovembre" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://tiktok.com/@froiddenovembre" target="_blank" rel="noopener">TikTok</a>
-    </div>
-    <div class="col">
-      <a>Mentions légales</a>
-      <a>CGV</a>
-      <a onclick="go('admin')" style="opacity:.5">Admin</a>
-    </div>
+  <div class="footer-goth">Froid de Novembre</div>
+  <div class="footer-links">
+    <a onclick="go('home')">Boutique</a>
+    <a onclick="go('home','#contact')">Contact</a>
+    <a href="https://instagram.com/froiddenovembre" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://tiktok.com/@froiddenovembre" target="_blank" rel="noopener">TikTok</a>
+    <a onclick="go('admin')">Atelier</a>
   </div>
+  <p class="cc">© 2026 Froid de Novembre — Mentions légales · CGV</p>
 </footer>
+
+</div><!-- /frame -->
 
 <!-- PANIER -->
 <div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
 <aside class="drawer" id="drawer" aria-label="Panier">
-  <div class="drawer-head">
-    <h3>Panier</h3>
-    <button class="close-btn" onclick="toggleCart(false)" aria-label="Fermer">✕</button>
+  <div class="window-bar">
+    <span class="t">panier.exe</span>
+    <span class="window-dots" style="cursor:pointer" onclick="toggleCart(false)"><i>_</i><i>□</i><i>✕</i></span>
   </div>
   <div class="drawer-items" id="drawer-items"></div>
   <div class="drawer-foot">
-    <div class="total-row"><span>Total</span><span id="cart-total">0,00 €</span></div>
-    <button class="checkout" onclick="mockCheckout()">Payer</button>
-    <p class="checkout-note">Démo — le paiement réel sera branché sur Stripe / Shopify</p>
+    <div class="total-row"><span>Total</span><span class="val" id="cart-total">0,00 €</span></div>
+    <button class="big-btn bleu" style="width:100%" onclick="mockCheckout()">Payer 💳</button>
+    <p class="checkout-note">Démo — le paiement réel sera branché sur Stripe / Shopify.</p>
   </div>
 </aside>
 
-<div class="toast" id="toast">Ajouté au panier</div>
+<div class="toast" id="toast"><span class="em">★</span><span id="toast-txt">Ajouté au panier</span></div>
 
 <script>
-/* ================= STOCKAGE (Claude / navigateur / mémoire) ================= */
+/* ================= STOCKAGE ================= */
 const mem = {};
 const store = {
   async get(k){
@@ -745,123 +656,104 @@ const store = {
   }
 };
 
+/* ================= MOCKUPS TEE (SVG) ================= */
+function teeSVG(color, print){
+  const fill = color==="noir" ? "#161616" : "#FCFCFC";
+  const stroke = "#131313";
+  return `<svg class="tee" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg">
+    <path d="M62 22 88 12q12 8 24 0l26 10 34 26-16 22-16-10v104q-52 12-104 0V70L20 80 4 58Z"
+      fill="${fill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M88 12q12 8 24 0l2 4q-14 9-28 0Z" fill="${stroke}"/>
+    ${print}
+  </svg>`;
+}
+const inkOn = c => c==="noir" ? "#FCFCFC" : "#131313";
+const prints = {
+  fl: c => `
+    <text x="100" y="74" text-anchor="middle" font-family="'Archivo Black',sans-serif" font-size="17" fill="${inkOn(c)}">FL STUDIO</text>
+    <g stroke="${inkOn(c)}" stroke-width="3.5" fill="none" stroke-linecap="round">
+      <line x1="78" y1="88" x2="112" y2="112"/>
+      <line x1="86" y1="84" x2="94" y2="96"/>
+      <path d="M112 92q10 -8 16 2t-6 16" />
+      <circle cx="121" cy="99" r="2.4" fill="${inkOn(c)}"/>
+    </g>
+    <text x="100" y="142" text-anchor="middle" font-family="'Archivo Black',sans-serif" font-size="17" fill="${inkOn(c)}">ADDICT</text>`,
+  goth: c => `
+    <text x="100" y="80" text-anchor="middle" font-family="'UnifrakturMaguntia',serif" font-size="15.5" fill="${inkOn(c)}">Froid de Novembre</text>`,
+  froid: (c,pomme) => {
+    const letters = ["F","R","O","I","D"];
+    return letters.map((L,i)=>{
+      const x = 52 + i*24;
+      return `
+      <g>
+        <line x1="${x}" y1="78" x2="${x+4}" y2="70" stroke="#131313" stroke-width="3" stroke-linecap="round"/>
+        <path d="M${x+4} 70q6 -2 8 3" fill="none" stroke="#131313" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="${x}" cy="92" r="13.5" fill="${pomme}" stroke="#131313" stroke-width="3.5"/>
+        <text x="${x}" y="97.5" text-anchor="middle" font-family="'Archivo Black',sans-serif" font-size="13" fill="#fff" stroke="#131313" stroke-width=".8">${L}</text>
+      </g>`;
+    }).join("");
+  }
+};
+
 /* ================= DONNÉES ================= */
 const defaultProducts = [
-  {id:1, name:"Tee — Brume", ref:"FDN·001", price:35, badge:"Nouveau", type:"tee", img:"", art:"flake"},
-  {id:2, name:"Tee — Loup d'hiver", ref:"FDN·002", price:35, badge:"", type:"tee", img:"", art:"wolf"},
-  {id:3, name:"Tee — Verglas", ref:"FDN·003", price:38, badge:"Limité", type:"tee", img:"", art:"crack"},
-  {id:4, name:"Tee — 1er Novembre", ref:"FDN·004", price:35, badge:"", type:"tee", img:"", art:"moon"},
-  {id:5, name:"Print — Givre A3", ref:"FDN·P01", price:20, badge:"", type:"print", img:"", art:"branch"},
-  {id:6, name:"Print — Nuit froide A2", ref:"FDN·P02", price:28, badge:"Nouveau", type:"print", img:"", art:"stars"},
+  {id:1, name:"FL Studio Addict — Noir", price:35, type:"tee", badge:"Nouveau", mock:{c:"noir",p:"fl"}, img:""},
+  {id:2, name:"FL Studio Addict — Blanc", price:35, type:"tee", badge:"", mock:{c:"blanc",p:"fl"}, img:""},
+  {id:3, name:"Gothique — Blanc", price:35, type:"tee", badge:"", mock:{c:"blanc",p:"goth"}, img:""},
+  {id:4, name:"Gothique — Noir", price:35, type:"tee", badge:"Limité", mock:{c:"noir",p:"goth"}, img:""},
+  {id:5, name:"Froid Pommes — Noir", price:38, type:"tee", badge:"", mock:{c:"noir",p:"froid",pomme:"#FF7EC2"}, img:""},
+  {id:6, name:"Froid Pommes — Blanc", price:38, type:"tee", badge:"Nouveau", mock:{c:"blanc",p:"froid",pomme:"#4D9FFF"}, img:""},
 ];
 let products = [...defaultProducts];
-let dropConfig = { date:null, name:"Drop 02" };
 let adminPass = "novembre";
 let cart = {};
 let currentFilter = "all";
 let editingId = null;
 let pendingImg = "";
 
-const arts = {
-  flake:`<svg viewBox="0 0 100 100" fill="none" stroke="#A5C8FF" stroke-width="1.8"><path d="M50 10v80M15 30l70 40M15 70l70-40M50 25l-8-8M50 25l8-8M50 75l-8 8M50 75l8 8M28 38l-11-2M28 62l-11 2M72 38l11-2M72 62l11 2"/></svg>`,
-  wolf:`<svg viewBox="0 0 100 100" fill="none" stroke="#A5C8FF" stroke-width="1.8"><path d="M30 20l8 16M70 20l-8 16M38 36h24l10 20-8 22H36l-8-22z"/><circle cx="43" cy="52" r="2" fill="#3B82F6"/><circle cx="57" cy="52" r="2" fill="#3B82F6"/><path d="M46 66h8l-4 5z" fill="#A5C8FF"/></svg>`,
-  crack:`<svg viewBox="0 0 100 100" fill="none" stroke="#3B82F6" stroke-width="1.8"><path d="M50 10 44 34l12 8-10 14 8 10-6 24M50 42 30 50M56 42l18 4M46 56 28 70M54 66l20 8"/></svg>`,
-  moon:`<svg viewBox="0 0 100 100" fill="none" stroke="#A5C8FF" stroke-width="1.8"><circle cx="50" cy="45" r="24"/><path d="M60 25a24 24 0 0 0 0 40 24 24 0 0 1 0-40z" fill="#3B82F6"/><path d="M20 82h60" stroke-dasharray="4 5"/></svg>`,
-  branch:`<svg viewBox="0 0 100 100" fill="none" stroke="#A5C8FF" stroke-width="1.8"><path d="M50 90V20M50 70 30 52M50 58 68 42M50 40 36 28M50 34l14-10"/><circle cx="30" cy="52" r="3" stroke="#3B82F6"/><circle cx="68" cy="42" r="3" stroke="#3B82F6"/><circle cx="36" cy="28" r="3" stroke="#3B82F6"/></svg>`,
-  stars:`<svg viewBox="0 0 100 100" fill="none" stroke="#A5C8FF" stroke-width="1.8"><path d="M30 30l0 12M24 36h12M70 22v10M65 27h10M55 60v14M48 67h14M25 72v8M21 76h8"/><circle cx="78" cy="66" r="2" fill="#3B82F6"/><circle cx="42" cy="18" r="2" fill="#3B82F6"/></svg>`
-};
-const artKeys = Object.keys(arts);
+function mockHTML(p){
+  if(p.img) return `<img class="photo" src="${p.img}" alt="${p.name}">`;
+  const m = p.mock || {c:"blanc",p:"goth"};
+  const pr = m.p==="froid" ? prints.froid(m.c, m.pomme||"#FF7EC2") : prints[m.p](m.c);
+  return teeSVG(m.c, pr);
+}
 
-/* ================= NAVIGATION + TRANSITION ================= */
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Construit "FROID DE NOVEMBRE" lettre par lettre pour l'animation
-(function buildWipeWord(){
-  const el = document.getElementById("wipe-word");
-  let i = 0;
-  el.innerHTML = "FROID DE NOVEMBRE".split(" ").map(word =>
-    `<span class="wd">${[...word].map(ch =>
-      `<span class="lt"><span style="transition-delay:${(i++*0.032).toFixed(3)}s">${ch}</span></span>`
-    ).join("")}</span>`
-  ).join(`<span class="sp"></span>`);
-})();
-
-function switchPage(page, anchor){
+/* ================= NAVIGATION ================= */
+const urls = {home:"https://froiddenovembre.com/boutique", admin:"https://froiddenovembre.com/atelier"};
+function go(page, anchor){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.getElementById("page-"+page).classList.add("active");
-  document.querySelectorAll("nav a[data-page]").forEach(a=>a.classList.toggle("on", a.dataset.page===page));
+  document.getElementById("url-bar").textContent = urls[page]||urls.home;
   window.scrollTo(0,0);
-  if(anchor){ const el = document.querySelector(anchor); if(el) el.scrollIntoView(); }
-  observeReveals();
+  if(anchor){ setTimeout(()=>{ const el = document.querySelector(anchor); if(el) el.scrollIntoView({behavior:"smooth"}); },60); }
 }
+function toggleMenu(){ document.getElementById("menu-pop").classList.toggle("open"); }
+function closeMenu(){ document.getElementById("menu-pop").classList.remove("open"); }
+document.addEventListener("click", e=>{
+  const m = document.getElementById("menu-pop");
+  if(m.classList.contains("open") && !m.contains(e.target) && !e.target.closest(".hbtn")) closeMenu();
+});
 
-let navigating = false;
-function go(page, anchor){
-  const current = document.querySelector(".page.active").id.replace("page-","");
-  if(current === page){
-    if(anchor){ const el = document.querySelector(anchor); if(el) el.scrollIntoView({behavior:"smooth"}); }
-    return;
-  }
-  if(reducedMotion){ switchPage(page, anchor); return; }
-  if(navigating) return;
-  navigating = true;
-  const w = document.getElementById("wipe");
-  w.classList.add("active","enter");
-  setTimeout(()=>w.classList.add("show-brand"), 380);
-  setTimeout(()=>switchPage(page, anchor), 800);
-  setTimeout(()=>w.classList.add("hide-brand"), 1450);
-  setTimeout(()=>{ w.classList.remove("enter"); w.classList.add("exit"); }, 1620);
-  setTimeout(()=>{ w.className = "wipe"; navigating = false; }, 2450);
-}
-
-// Écran d'ouverture au chargement du site
-function initLoader(){
-  if(reducedMotion) return;
-  const w = document.getElementById("wipe");
-  w.classList.add("active","noanim","enter");
-  requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.remove("noanim")));
-  setTimeout(()=>w.classList.add("show-brand"), 180);
-  setTimeout(()=>w.classList.add("hide-brand"), 1650);
-  setTimeout(()=>{ w.classList.remove("enter"); w.classList.add("exit"); }, 1820);
-  setTimeout(()=>{ w.className = "wipe"; }, 2650);
-}
-function toggleMenu(open){ document.getElementById("mobile-menu").classList.toggle("open",open); }
-
-/* ================= RENDU PRODUITS ================= */
+/* ================= RENDU ================= */
 function euro(n){ return Number(n).toFixed(2).replace(".",",")+" €"; }
-function visualHTML(p){
-  if(p.img) return `<img src="${p.img}" alt="${p.name}">`;
-  return arts[p.art] || arts.flake;
-}
-function cardHTML(p, delay){
-  return `
-  <article class="card reveal" style="transition-delay:${delay}s">
-    <div class="card-visual">
-      <div class="shine"></div>
-      <span class="card-ref">${p.ref}</span>
-      ${p.badge?`<span class="badge">${p.badge}</span>`:""}
-      ${visualHTML(p)}
-    </div>
-    <div class="card-info">
-      <h3>${p.name}</h3>
-      <div class="card-meta">
-        <span class="price">${euro(p.price)}</span>
-        <button class="add-btn" onclick="addToCart(${p.id},this)">Ajouter</button>
-      </div>
-    </div>
-  </article>`;
-}
 function renderAll(){
-  // Accueil : 4 premiers
-  document.getElementById("home-grid").innerHTML =
-    products.slice(0,4).map((p,i)=>cardHTML(p,(i%4)*0.07)).join("");
-  // Boutique : filtre
   const list = currentFilter==="all" ? products : products.filter(p=>p.type===currentFilter);
-  document.getElementById("shop-grid").innerHTML = list.map((p,i)=>cardHTML(p,(i%3)*0.06)).join("");
+  document.getElementById("shop-grid").innerHTML = list.map(p=>`
+    <article class="card">
+      <div class="card-visual" onclick="addToCart(${p.id})">
+        ${p.badge?`<span class="badge ${p.badge==="Limité"?"rose":""}">${p.badge}</span>`:""}
+        ${mockHTML(p)}
+      </div>
+      <div class="card-info">
+        <div>
+          <div class="n">${p.name}</div>
+          <div class="sub">${p.type==="tee"?"Tee-shirt · coton":"Print · papier d'art"}</div>
+        </div>
+        <button class="buy-btn" onclick="addToCart(${p.id},this)">${euro(p.price)}</button>
+      </div>
+    </article>`).join("");
   document.getElementById("shop-empty").style.display = list.length ? "none" : "block";
   renderAdminList();
-  attachTilt();
-  observeReveals();
 }
 function setFilter(f, btn){
   currentFilter = f;
@@ -870,42 +762,11 @@ function setFilter(f, btn){
   renderAll();
 }
 
-/* ================= TILT 3D ================= */
-function attachTilt(){
-  if(!matchMedia("(hover:hover)").matches) return;
-  document.querySelectorAll(".card").forEach(card=>{
-    if(card.dataset.tilt) return;
-    card.dataset.tilt = "1";
-    card.addEventListener("mousemove", e=>{
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX-r.left)/r.width - .5;
-      const y = (e.clientY-r.top)/r.height - .5;
-      card.style.transform = `translateY(-6px) rotateX(${-y*7}deg) rotateY(${x*7}deg)`;
-    });
-    card.addEventListener("mouseleave", ()=>{ card.style.transform = ""; });
-  });
-}
-
-/* ================= REVEAL ================= */
-const io = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
-},{threshold:.08});
-function observeReveals(){
-  document.querySelectorAll(".page.active .reveal:not(.in)").forEach(el=>io.observe(el));
-  setTimeout(()=>document.querySelectorAll(".page.active .reveal").forEach(el=>el.classList.add("in")),1400);
-}
-
 /* ================= PANIER ================= */
 function addToCart(id, btn){
   cart[id] = (cart[id]||0)+1;
   renderCart();
-  if(btn){
-    btn.classList.add("added"); btn.textContent="Ajouté ✓";
-    setTimeout(()=>{btn.classList.remove("added");btn.textContent="Ajouter";},1200);
-  }
-  const cb = document.getElementById("cart-btn");
-  cb.classList.remove("pulse"); void cb.offsetWidth; cb.classList.add("pulse");
-  showToast("Ajouté au panier");
+  showToast("🛍","Ajouté au panier !");
 }
 function changeQty(id, delta){
   cart[id] = (cart[id]||0)+delta;
@@ -915,15 +776,17 @@ function changeQty(id, delta){
 function renderCart(){
   const items = Object.entries(cart).filter(([id])=>products.find(x=>x.id==id));
   const count = items.reduce((s,[,q])=>s+q,0);
-  document.getElementById("cart-count").textContent = count;
+  const bulle = document.getElementById("cart-count");
+  bulle.textContent = count;
+  bulle.classList.toggle("vis", count>0);
   const box = document.getElementById("drawer-items");
   if(!items.length){
-    box.innerHTML = `<p class="empty-msg">Votre panier est vide.</p>`;
+    box.innerHTML = `<p class="empty-msg">Panier vide…<br>☆ remplis-le ☆</p>`;
   } else {
     box.innerHTML = items.map(([id,q])=>{
       const p = products.find(x=>x.id==id);
       return `<div class="drawer-item">
-        <div><div class="n">${p.name}</div><div class="r">${p.ref} · ${euro(p.price)}</div></div>
+        <div><div class="n">${p.name}</div><div class="r">${euro(p.price)} / pièce</div></div>
         <div class="qty">
           <button onclick="changeQty(${id},-1)" aria-label="Retirer">−</button>
           <span>${q}</span>
@@ -945,13 +808,13 @@ function adminLogin(){
   const v = document.getElementById("admin-pass").value;
   if(v === adminPass){
     document.getElementById("admin-login").style.display="none";
-    document.getElementById("admin-panel").classList.add("on");
+    document.getElementById("admin-panel").style.display="block";
     document.getElementById("admin-pass").value="";
     renderAdminList();
-  } else showToast("Mot de passe incorrect");
+  } else showToast("⛔","Mot de passe incorrect");
 }
 function adminLogout(){
-  document.getElementById("admin-panel").classList.remove("on");
+  document.getElementById("admin-panel").style.display="none";
   document.getElementById("admin-login").style.display="block";
   go('home');
 }
@@ -962,8 +825,7 @@ function previewImg(input){
   const reader = new FileReader();
   reader.onload = e=>{
     img.onload = ()=>{
-      // Redimensionner pour ne pas exploser le stockage
-      const max = 900;
+      const max = 1000;
       let w = img.width, h = img.height;
       if(w>max || h>max){ const k = max/Math.max(w,h); w=Math.round(w*k); h=Math.round(h*k); }
       const c = document.createElement("canvas");
@@ -976,41 +838,30 @@ function previewImg(input){
   };
   reader.readAsDataURL(f);
 }
-function nextRef(type){
-  const prefix = type==="print" ? "FDN·P" : "FDN·";
-  const nums = products.filter(p=>p.type===type).map(p=>parseInt(String(p.ref).replace(/\D/g,""))||0);
-  const n = (nums.length?Math.max(...nums):0)+1;
-  return prefix + String(n).padStart(type==="print"?2:3,"0");
-}
 async function addProduct(){
   const name = document.getElementById("p-name").value.trim();
   const price = parseFloat(document.getElementById("p-price").value);
   const type = document.getElementById("p-type").value;
   const badge = document.getElementById("p-badge").value;
-  if(!name || isNaN(price)){ showToast("Nom + prix obligatoires"); return; }
+  if(!name || isNaN(price)){ showToast("⚠","Nom + prix obligatoires"); return; }
   if(editingId){
     const p = products.find(x=>x.id===editingId);
     Object.assign(p,{name,price,type,badge});
     if(pendingImg) p.img = pendingImg;
     editingId = null;
     document.getElementById("cancel-edit").style.display="none";
-    document.querySelector("#admin-panel .cta.small").textContent="Ajouter à la boutique →";
-    showToast("Article modifié ✓");
+    document.getElementById("save-btn").textContent="Ajouter →";
+    showToast("✔","Article modifié");
   } else {
-    products.push({
-      id: Date.now(),
-      name, price, type, badge,
-      ref: nextRef(type),
-      img: pendingImg,
-      art: artKeys[Math.floor(Math.random()*artKeys.length)]
-    });
-    showToast("Article ajouté ✓");
+    const mocks = [{c:"noir",p:"goth"},{c:"blanc",p:"goth"},{c:"noir",p:"froid",pomme:"#FF7EC2"},{c:"blanc",p:"froid",pomme:"#4D9FFF"}];
+    products.push({ id:Date.now(), name, price, type, badge, img:pendingImg, mock:mocks[Math.floor(Math.random()*mocks.length)] });
+    showToast("✔","Article ajouté !");
   }
   pendingImg = "";
   document.getElementById("upload-preview").innerHTML="";
   ["p-name","p-price"].forEach(i=>document.getElementById(i).value="");
   document.getElementById("p-img").value="";
-  await store.set("fdn-products", products);
+  await store.set("fdn3-products", products);
   renderAll(); renderCart();
 }
 function editProduct(id){
@@ -1022,8 +873,8 @@ function editProduct(id){
   document.getElementById("p-type").value = p.type;
   document.getElementById("p-badge").value = p.badge||"";
   document.getElementById("upload-preview").innerHTML = p.img?`<img src="${p.img}" alt="aperçu">`:"";
-  document.querySelector("#admin-panel .cta.small").textContent="Enregistrer les modifications →";
-  document.getElementById("cancel-edit").style.display="inline-flex";
+  document.getElementById("save-btn").textContent="Enregistrer →";
+  document.getElementById("cancel-edit").style.display="inline-block";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function cancelEdit(){
@@ -1031,15 +882,15 @@ function cancelEdit(){
   ["p-name","p-price"].forEach(i=>document.getElementById(i).value="");
   document.getElementById("upload-preview").innerHTML="";
   document.getElementById("cancel-edit").style.display="none";
-  document.querySelector("#admin-panel .cta.small").textContent="Ajouter à la boutique →";
+  document.getElementById("save-btn").textContent="Ajouter →";
 }
 async function deleteProduct(id){
   if(!confirm("Supprimer cet article ?")) return;
   products = products.filter(p=>p.id!==id);
   delete cart[id];
-  await store.set("fdn-products", products);
+  await store.set("fdn3-products", products);
   renderAll(); renderCart();
-  showToast("Article supprimé");
+  showToast("🗑","Article supprimé");
 }
 function renderAdminList(){
   const box = document.getElementById("admin-list");
@@ -1047,125 +898,71 @@ function renderAdminList(){
   document.getElementById("admin-count").textContent = products.length;
   box.innerHTML = products.map(p=>`
     <div class="admin-list-item">
-      <div class="admin-thumb">${visualHTML(p)}</div>
+      <div class="admin-thumb">${mockHTML(p)}</div>
       <div class="admin-item-info">
         <div class="n">${p.name}</div>
-        <div class="r">${p.ref} · ${euro(p.price)} · ${p.type==="tee"?"Tee-shirt":"Print"}${p.badge?" · "+p.badge:""}</div>
+        <div class="r">${euro(p.price)} · ${p.type==="tee"?"Tee-shirt":"Print"}${p.badge?" · "+p.badge:""}</div>
       </div>
-      <button class="mini-btn" onclick="editProduct(${p.id})">Modifier</button>
+      <button class="mini-btn" onclick="editProduct(${p.id})">Modif.</button>
       <button class="mini-btn danger" onclick="deleteProduct(${p.id})">Suppr.</button>
     </div>`).join("") || `<p class="empty-msg">Aucun article.</p>`;
 }
-async function saveDrop(){
-  const d = document.getElementById("drop-date").value;
-  const n = document.getElementById("drop-name").value.trim();
-  if(d) dropConfig.date = d;
-  if(n) dropConfig.name = n;
-  await store.set("fdn-drop", dropConfig);
-  applyDropConfig();
-  showToast("Compte à rebours mis à jour ✓");
-}
 async function changePass(){
   const v = document.getElementById("new-pass").value.trim();
-  if(v.length < 4){ showToast("4 caractères minimum"); return; }
+  if(v.length < 4){ showToast("⚠","4 caractères minimum"); return; }
   adminPass = v;
-  await store.set("fdn-pass", adminPass);
+  await store.set("fdn3-pass", adminPass);
   document.getElementById("new-pass").value="";
-  showToast("Mot de passe changé ✓");
+  showToast("✔","Mot de passe changé");
 }
-
-/* ================= COMPTE À REBOURS ================= */
-let dropDate = new Date(Date.now()+11*86400000);
-function applyDropConfig(){
-  if(dropConfig.date) dropDate = new Date(dropConfig.date);
-  document.getElementById("next-drop-label").textContent = "Prochain drop — " + (dropConfig.name||"Drop 02");
-}
-function pad(n){return String(n).padStart(2,"0")}
-function setNum(id,val){
-  const el = document.getElementById(id);
-  if(el.textContent !== val){
-    el.textContent = val;
-    el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
-  }
-}
-function updateCountdown(){
-  let d = dropDate - new Date();
-  if(d<0) d = 0;
-  setNum("cd-j", pad(Math.floor(d/86400000)));
-  setNum("cd-h", pad(Math.floor(d/3600000)%24));
-  setNum("cd-m", pad(Math.floor(d/60000)%60));
-  setNum("cd-s", pad(Math.floor(d/1000)%60));
-}
-setInterval(updateCountdown, 1000);
 
 /* ================= DIVERS ================= */
-function showToast(msg){
+let toastTimer;
+function showToast(em,msg){
   const t = document.getElementById("toast");
-  t.textContent = msg;
+  t.querySelector(".em").textContent = em;
+  document.getElementById("toast-txt").textContent = msg;
   t.classList.add("show");
-  setTimeout(()=>t.classList.remove("show"),1700);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"),1900);
 }
-function mockCheckout(){ showToast("Démo — paiement Stripe/Shopify à brancher"); }
+function mockCheckout(){ showToast("💳","Démo — paiement Stripe/Shopify à brancher"); }
 function sendContact(){
   const n = document.getElementById("c-name").value.trim();
   const m = document.getElementById("c-msg").value.trim();
-  if(!n || !m){ showToast("Remplissez au moins nom + message"); return; }
-  showToast("Message envoyé ✓ (démo)");
+  if(!n || !m){ showToast("⚠","Remplis au moins nom + message"); return; }
+  showToast("✉","Message envoyé !");
   ["c-name","c-mail","c-msg"].forEach(i=>document.getElementById(i).value="");
 }
 
-/* ================= NEIGE ================= */
+/* ================= BOOT ================= */
 (function(){
-  const c = document.getElementById("snow");
-  const ctx = c.getContext("2d");
-  let W, H, flakes = [];
-  function resize(){ W = c.width = window.innerWidth; H = c.height = window.innerHeight; }
-  resize();
-  window.addEventListener("resize", resize);
-  const N = Math.min(150, Math.floor(window.innerWidth/9));
-  for(let i=0;i<N;i++){
-    flakes.push({
-      x:Math.random()*innerWidth, y:Math.random()*innerHeight,
-      r:Math.random()*2.4+0.7, vy:Math.random()*0.75+0.35,
-      vx:Math.random()*0.5-0.25, o:Math.random()*0.55+0.25,
-      ph:Math.random()*Math.PI*2
-    });
-  }
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    ctx.fillStyle = "#CFE0FF";
-    for(const f of flakes){
-      f.ph += 0.012;
-      f.x += f.vx + Math.sin(f.ph)*0.35;
-      f.y += f.vy;
-      if(f.y > H+6){ f.y = -6; f.x = Math.random()*W; }
-      if(f.x > W+6) f.x = -6;
-      if(f.x < -6) f.x = W+6;
-      ctx.globalAlpha = f.o;
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
-      ctx.fill();
+  const bar = document.getElementById("boot-bar");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced){ document.getElementById("boot").classList.add("off"); return; }
+  let i = 0;
+  const total = 16;
+  const iv = setInterval(()=>{
+    const seg = document.createElement("i");
+    bar.appendChild(seg);
+    i++;
+    if(i>=total){
+      clearInterval(iv);
+      setTimeout(()=>document.getElementById("boot").classList.add("off"), 320);
     }
-    ctx.globalAlpha = 1;
-    if(!reduced) requestAnimationFrame(draw);
-  }
-  draw();
+  }, 85);
+  // sécurité : jamais bloqué
+  setTimeout(()=>document.getElementById("boot").classList.add("off"), 3200);
 })();
 
 /* ================= INIT ================= */
 (async function init(){
-  const saved = await store.get("fdn-products");
+  const saved = await store.get("fdn3-products");
   if(saved && Array.isArray(saved) && saved.length) products = saved;
-  const drop = await store.get("fdn-drop");
-  if(drop) dropConfig = drop;
-  const pass = await store.get("fdn-pass");
+  const pass = await store.get("fdn3-pass");
   if(pass) adminPass = pass;
-  applyDropConfig();
-  updateCountdown();
   renderAll();
   renderCart();
-  initLoader();
 })();
 </script>
 </body>
