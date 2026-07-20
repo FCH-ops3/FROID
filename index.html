@@ -7,7 +7,7 @@
 <meta name="description" content="FROID DE NOVEMBRE — tee-shirts, illustrations & prints. Séries limitées, imprimé en France.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Archivo+Black&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Archivo+Black&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Gochi+Hand&family=Bungee&family=Rubik+Mono+One&family=Space+Grotesk:wght@400;500;700&family=Playfair+Display:wght@400;700;900&family=Bebas+Neue&family=Permanent+Marker&family=Pacifico&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{
   --noir:#131313;
@@ -20,13 +20,19 @@
   --gris:#D8D8D8;
   --ombre:4px 4px 0 var(--noir);
   --bord:3px solid var(--noir);
+  /* thème modifiable depuis l'Atelier */
+  --fond:linear-gradient(180deg,#5FA8EC 0%,#8CCBF2 18%,#BDEDF5 55%,#A8E4F0 100%);
+  --f-titre:'UnifrakturMaguntia',serif;
+  --f-fort:'Archivo Black',sans-serif;
+  --f-texte:'Archivo',sans-serif;
+  --f-main:'Gochi Hand',cursive;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  background:linear-gradient(180deg,#5FA8EC 0%,#8CCBF2 18%,#BDEDF5 55%,#A8E4F0 100%) fixed;
+  background:var(--fond) fixed;
   color:var(--noir);
-  font-family:'Archivo',sans-serif;
+  font-family:var(--f-texte);
   font-size:15px;line-height:1.6;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
@@ -35,8 +41,8 @@ body{
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .mono{font-family:'IBM Plex Mono',monospace}
-.goth{font-family:'UnifrakturMaguntia',serif;font-weight:400}
-.black{font-family:'Archivo Black',sans-serif;font-weight:400}
+.goth{font-family:var(--f-titre);font-weight:400}
+.black{font-family:var(--f-fort);font-weight:400}
 
 /* ============ GRAIN ============ */
 body::after{
@@ -67,7 +73,7 @@ body::after{
 .boot.off{opacity:0;visibility:hidden}
 .boot .star{animation:bootSpin 2.4s linear infinite}
 @keyframes bootSpin{to{transform:rotate(360deg)}}
-.boot-name{font-family:'UnifrakturMaguntia',serif;font-size:clamp(30px,7vw,56px)}
+.boot-name{font-family:var(--f-titre);font-size:clamp(30px,7vw,56px)}
 .boot-file{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:lowercase}
 .boot-bar{
   width:min(300px,70vw);height:24px;background:#fff;border:var(--bord);
@@ -98,13 +104,19 @@ header>*:last-child{border-right:none}
 .hbtn:hover{transform:scale(1.12) rotate(-3deg)}
 .hbtn:active{transform:scale(.95)}
 .h-logo{cursor:pointer}
+.h-logo img{
+  width:58px;height:58px;object-fit:contain;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  filter:drop-shadow(2px 2px 0 rgba(19,19,19,.35));
+}
+.h-logo:hover img{transform:rotate(12deg) scale(1.1)}
 .h-logo svg{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 .h-logo:hover svg{transform:rotate(20deg) scale(1.1)}
 .cart-count-bulle{
   position:absolute;top:10px;right:8px;
   min-width:22px;height:22px;padding:0 5px;
   background:var(--rose);border:2.5px solid var(--noir);border-radius:999px;
-  font-family:'Archivo Black',sans-serif;font-size:11px;
+  font-family:var(--f-fort);font-size:11px;
   display:flex;align-items:center;justify-content:center;color:#fff;
   transform:scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1);
 }
@@ -126,7 +138,7 @@ header>*:last-child{border-right:none}
 }
 .addressbar .go{
   background:#fff;border:2.5px solid var(--noir);
-  font-family:'Archivo Black',sans-serif;font-size:11px;
+  font-family:var(--f-fort);font-size:11px;
   padding:6px 12px;box-shadow:2px 2px 0 var(--noir);
   transition:transform .12s,box-shadow .12s;
 }
@@ -145,7 +157,7 @@ header>*:last-child{border-right:none}
 .menu-pop a{
   display:flex;align-items:center;gap:12px;
   padding:14px 18px;border-bottom:2.5px solid var(--noir);
-  font-family:'Archivo Black',sans-serif;font-size:13px;text-transform:uppercase;
+  font-family:var(--f-fort);font-size:13px;text-transform:uppercase;
   cursor:pointer;transition:background .15s,padding-left .15s;
 }
 .menu-pop a:last-child{border-bottom:none}
@@ -170,7 +182,7 @@ header>*:last-child{border-right:none}
   margin-top:20px;
   background:#fff;border:var(--bord);box-shadow:var(--ombre);
   padding:10px 20px;
-  font-family:'Archivo Black',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.06em;
+  font-family:var(--f-fort);font-size:12px;text-transform:uppercase;letter-spacing:.06em;
   transform:rotate(-1.5deg);
   animation:wobble 4s ease-in-out infinite;
 }
@@ -193,7 +205,7 @@ header>*:last-child{border-right:none}
 }
 .filter-btn{
   background:#fff;border:var(--bord);box-shadow:3px 3px 0 var(--noir);
-  font-family:'Archivo Black',sans-serif;font-size:12px;text-transform:uppercase;
+  font-family:var(--f-fort);font-size:12px;text-transform:uppercase;
   padding:10px 22px;transition:transform .12s,box-shadow .12s,background .2s;
 }
 .filter-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--noir)}
@@ -230,7 +242,7 @@ header>*:last-child{border-right:none}
 .badge{
   position:absolute;top:12px;left:12px;z-index:3;
   background:var(--bleu);color:#fff;border:2.5px solid var(--noir);
-  font-family:'Archivo Black',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.05em;
+  font-family:var(--f-fort);font-size:10px;text-transform:uppercase;letter-spacing:.05em;
   padding:5px 11px;box-shadow:2px 2px 0 var(--noir);
   transform:rotate(-4deg);
 }
@@ -241,19 +253,19 @@ header>*:last-child{border-right:none}
   padding:14px 16px;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-.card-info .n{font-family:'Archivo Black',sans-serif;font-size:13.5px;text-transform:uppercase;letter-spacing:.02em}
+.card-info .n{font-family:var(--f-fort);font-size:13.5px;text-transform:uppercase;letter-spacing:.02em}
 .card-info .sub{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#777;margin-top:2px;text-transform:uppercase;letter-spacing:.06em}
 .buy-btn{
   flex-shrink:0;
   background:linear-gradient(180deg,#5FB2FF,var(--bleu));color:#fff;
   border:2.5px solid var(--noir);box-shadow:2.5px 2.5px 0 var(--noir);
-  font-family:'Archivo Black',sans-serif;font-size:12px;
+  font-family:var(--f-fort);font-size:12px;
   padding:9px 14px;transition:transform .12s,box-shadow .12s;
 }
 .buy-btn:hover{transform:translate(-1px,-1px);box-shadow:3.5px 3.5px 0 var(--noir)}
 .buy-btn:active{transform:translate(2.5px,2.5px);box-shadow:0 0 0 var(--noir)}
 .empty-shop{
-  text-align:center;padding:50px 20px;font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:14px;
+  text-align:center;padding:50px 20px;font-family:var(--f-fort);text-transform:uppercase;font-size:14px;
 }
 
 /* ============ MARQUEE STICKER (bande infos) ============ */
@@ -269,7 +281,7 @@ header>*:last-child{border-right:none}
 .infos>div:last-child{border-right:none}
 @media(max-width:700px){.infos>div{border-right:none;border-bottom:2.5px solid var(--noir)}.infos>div:last-child{border-bottom:none}}
 .infos .em{font-size:22px;line-height:1.2}
-.infos h4{font-family:'Archivo Black',sans-serif;font-size:12.5px;text-transform:uppercase;margin-bottom:4px}
+.infos h4{font-family:var(--f-fort);font-size:12.5px;text-transform:uppercase;margin-bottom:4px}
 .infos p{font-size:12.5px;color:#555}
 
 /* ============ CONTACT ============ */
@@ -291,17 +303,17 @@ header>*:last-child{border-right:none}
 .window-dots i{
   width:16px;height:16px;background:#fff;border:2.5px solid var(--noir);
   display:flex;align-items:center;justify-content:center;
-  font-style:normal;font-family:'Archivo Black',sans-serif;font-size:9px;line-height:1;
+  font-style:normal;font-family:var(--f-fort);font-size:9px;line-height:1;
 }
 .window-body{padding:26px 24px}
 .field{margin-bottom:16px}
 .field label{
-  display:block;font-family:'Archivo Black',sans-serif;font-size:10.5px;text-transform:uppercase;
+  display:block;font-family:var(--f-fort);font-size:10.5px;text-transform:uppercase;
   letter-spacing:.08em;margin-bottom:7px;
 }
 .field input,.field textarea,.field select{
   width:100%;padding:12px 14px;
-  font-family:'Archivo',sans-serif;font-size:14.5px;
+  font-family:var(--f-texte);font-size:14.5px;
   background:#fff;border:2.5px solid var(--noir);
   outline:none;resize:vertical;transition:box-shadow .15s;
 }
@@ -310,7 +322,7 @@ header>*:last-child{border-right:none}
 .big-btn{
   background:linear-gradient(180deg,#FF9ED2,var(--rose));color:#fff;
   border:var(--bord);box-shadow:var(--ombre);
-  font-family:'Archivo Black',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.05em;
+  font-family:var(--f-fort);font-size:13px;text-transform:uppercase;letter-spacing:.05em;
   padding:14px 28px;transition:transform .12s,box-shadow .12s;
   text-shadow:1.5px 1.5px 0 var(--noir);
 }
@@ -330,7 +342,7 @@ footer{
   padding:44px 26px 30px;text-align:center;position:relative;z-index:2;
 }
 .footer-goth{
-  font-family:'UnifrakturMaguntia',serif;
+  font-family:var(--f-titre);
   font-size:clamp(30px,6.5vw,64px);color:#fff;text-shadow:3px 3px 0 var(--noir);
   margin-bottom:22px;
 }
@@ -339,7 +351,7 @@ footer{
 }
 .footer-links a{
   background:#fff;border:2.5px solid var(--noir);box-shadow:2.5px 2.5px 0 var(--noir);
-  font-family:'Archivo Black',sans-serif;font-size:11px;text-transform:uppercase;
+  font-family:var(--f-fort);font-size:11px;text-transform:uppercase;
   padding:8px 16px;cursor:pointer;transition:transform .12s,box-shadow .12s;
 }
 .footer-links a:hover{transform:translate(-1px,-1px);box-shadow:3.5px 3.5px 0 var(--noir)}
@@ -367,24 +379,24 @@ footer .cc{
   animation:cartPop .3s cubic-bezier(.34,1.56,.64,1);
 }
 @keyframes cartPop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-.drawer-item .n{font-family:'Archivo Black',sans-serif;font-size:12.5px;text-transform:uppercase}
+.drawer-item .n{font-family:var(--f-fort);font-size:12.5px;text-transform:uppercase}
 .drawer-item .r{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#777;margin-top:2px}
-.qty{display:flex;align-items:center;gap:10px;font-family:'Archivo Black',sans-serif;font-size:13px}
+.qty{display:flex;align-items:center;gap:10px;font-family:var(--f-fort);font-size:13px}
 .qty button{
   width:27px;height:27px;background:#fff;border:2.5px solid var(--noir);
-  font-family:'Archivo Black',sans-serif;font-size:13px;line-height:1;
+  font-family:var(--f-fort);font-size:13px;line-height:1;
   box-shadow:2px 2px 0 var(--noir);transition:transform .1s,box-shadow .1s;
 }
 .qty button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--noir)}
 .qty button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--noir)}
 .empty-msg{
   text-align:center;margin-top:46px;
-  font-family:'Archivo Black',sans-serif;font-size:13px;text-transform:uppercase;color:#999;
+  font-family:var(--f-fort);font-size:13px;text-transform:uppercase;color:#999;
 }
 .drawer-foot{padding:18px 20px 22px;border-top:var(--bord);background:var(--gris)}
 .total-row{
   display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;
-  font-family:'Archivo Black',sans-serif;font-size:15px;text-transform:uppercase;
+  font-family:var(--f-fort);font-size:15px;text-transform:uppercase;
 }
 .total-row .val{font-size:20px}
 .checkout-note{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#555;margin-top:10px}
@@ -393,7 +405,7 @@ footer .cc{
 .toast{
   position:fixed;bottom:26px;left:50%;transform:translate(-50%,120px) rotate(-1deg);
   background:#fff;border:var(--bord);box-shadow:5px 5px 0 rgba(19,19,19,.8);
-  font-family:'Archivo Black',sans-serif;font-size:12px;text-transform:uppercase;
+  font-family:var(--f-fort);font-size:12px;text-transform:uppercase;
   padding:14px 24px;z-index:300;
   display:flex;align-items:center;gap:12px;
   transition:transform .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none;
@@ -418,11 +430,11 @@ footer .cc{
 .admin-thumb img{width:100%;height:100%;object-fit:cover}
 .admin-thumb svg{width:85%}
 .admin-item-info{flex:1;min-width:0}
-.admin-item-info .n{font-family:'Archivo Black',sans-serif;font-size:12.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-item-info .n{font-family:var(--f-fort);font-size:12.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .admin-item-info .r{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#777;margin-top:2px}
 .mini-btn{
   background:#fff;border:2.5px solid var(--noir);box-shadow:2px 2px 0 var(--noir);
-  font-family:'Archivo Black',sans-serif;font-size:10px;text-transform:uppercase;
+  font-family:var(--f-fort);font-size:10px;text-transform:uppercase;
   padding:7px 12px;flex-shrink:0;transition:transform .1s,box-shadow .1s;
 }
 .mini-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--noir)}
@@ -446,7 +458,7 @@ footer .cc{
 .cart-cell.wiggle svg{animation:sacWiggle .6s ease}
 .burst-star{
   position:fixed;z-index:350;pointer-events:none;
-  font-size:19px;line-height:1;font-family:'Archivo Black',sans-serif;
+  font-size:19px;line-height:1;font-family:var(--f-fort);
   will-change:transform,opacity;text-shadow:1.5px 1.5px 0 rgba(19,19,19,.35);
 }
 .fly-dot{
@@ -454,7 +466,7 @@ footer .cc{
   width:36px;height:36px;border-radius:50%;
   background:var(--rose);border:3px solid var(--noir);
   display:flex;align-items:center;justify-content:center;
-  font-family:'Archivo Black',sans-serif;font-size:16px;color:#fff;
+  font-family:var(--f-fort);font-size:16px;color:#fff;
   box-shadow:2px 2px 0 rgba(19,19,19,.5);
 }
 .card.smoosh .card-visual{animation:smoosh .45s cubic-bezier(.34,1.56,.64,1)}
@@ -485,10 +497,10 @@ footer .cc{
 .modal .visu img{width:100%;height:100%;object-fit:cover}
 .modal .visu.blanc{background:#fff}
 .modal-body{padding:20px 22px 24px}
-.modal-body .n{font-family:'Archivo Black',sans-serif;font-size:17px;text-transform:uppercase}
+.modal-body .n{font-family:var(--f-fort);font-size:17px;text-transform:uppercase}
 .modal-body .sub{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#777;text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
-.modal-body .prix{font-family:'Archivo Black',sans-serif;font-size:24px;margin:12px 0 16px}
-.cap-big{font-family:'Gochi Hand',cursive;font-size:26px;text-align:center}
+.modal-body .prix{font-family:var(--f-fort);font-size:24px;margin:12px 0 16px}
+.cap-big{font-family:var(--f-main);font-size:26px;text-align:center}
 
 /* ============ GALERIE ============ */
 .gal-grid{
@@ -516,7 +528,7 @@ footer .cc{
 }
 .polaroid .ph img{width:100%;height:100%;object-fit:cover}
 .polaroid .ph svg{width:76%}
-.polaroid .cap{font-family:'Gochi Hand',cursive;font-size:20px;text-align:center;margin-top:8px}
+.polaroid .cap{font-family:var(--f-main);font-size:20px;text-align:center;margin-top:8px}
 
 :focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
 </style>
@@ -541,7 +553,7 @@ footer .cc{
   <span class="hbtn" onclick="toggleMenu()" aria-label="Menu">
     <svg width="42" height="34" viewBox="0 0 46 36"><rect x="2" y="2" width="42" height="32" rx="3" fill="#fff" stroke="#131313" stroke-width="4"/><line x1="10" y1="14" x2="36" y2="14" stroke="#131313" stroke-width="4"/><line x1="10" y1="23" x2="36" y2="23" stroke="#131313" stroke-width="4"/></svg>
   </span>
-  <span class="h-logo" onclick="go('home')" aria-label="Accueil">
+  <span class="h-logo" id="h-logo" onclick="go('home')" aria-label="Accueil">
     <svg width="62" height="62" viewBox="0 0 100 100">
       <path d="M50 2 58 26 76 8 72 33 97 28 78 46 100 55 76 62 90 84 65 74 62 100 50 77 38 100 35 74 10 84 24 62 0 55 22 46 3 28 28 33 24 8 42 26Z" fill="#131313" stroke="#fff" stroke-width="4"/>
       <ellipse cx="50" cy="52" rx="16" ry="10" fill="#fff"/>
@@ -710,6 +722,92 @@ footer .cc{
           </div>
           <button class="big-btn bleu" onclick="addArt()">Ajouter à la galerie →</button>
           <div id="gal-admin-list" style="margin-top:20px"></div>
+        </div>
+      </div>
+
+      <div class="window admin-window">
+        <div class="window-bar"><span class="t">apparence.exe</span><span class="window-dots"><i>_</i><i>□</i><i>✕</i></span></div>
+        <div class="window-body">
+
+          <div class="field">
+            <label>Logo du site (header)</label>
+            <div class="upload-zone" onclick="document.getElementById('logo-img').click()">
+              Clique pour changer le logo (png transparent conseillé)<br><span style="opacity:.6">sans logo → étoile-œil par défaut</span>
+              <div id="logo-preview"></div>
+            </div>
+            <input id="logo-img" type="file" accept="image/*" style="display:none" onchange="previewLogo(this)">
+            <button class="mini-btn" style="margin-top:10px" onclick="resetLogo()">Remettre le logo d'origine</button>
+          </div>
+
+          <div class="field">
+            <label>Fond du site</label>
+            <select id="th-fond" onchange="applyTheme(true)">
+              <option value="ciel">Ciel bleu (d'origine)</option>
+              <option value="sunset">Coucher de soleil</option>
+              <option value="rose">Rose bonbon</option>
+              <option value="menthe">Menthe glacée</option>
+              <option value="nuit">Nuit violette</option>
+              <option value="creme">Crème / papier</option>
+              <option value="arc">Arc-en-ciel</option>
+              <option value="perso">Couleur perso ↓</option>
+            </select>
+          </div>
+          <div class="admin-row" id="fond-perso-row" style="display:none">
+            <div class="field"><label>Couleur du haut</label><input id="th-c1" type="color" value="#5FA8EC" onchange="applyTheme(true)"></div>
+            <div class="field"><label>Couleur du bas</label><input id="th-c2" type="color" value="#A8E4F0" onchange="applyTheme(true)"></div>
+          </div>
+
+          <div class="admin-row">
+            <div class="field">
+              <label>Typo des grands titres</label>
+              <select id="th-titre" onchange="applyTheme(true)">
+                <option value="'UnifrakturMaguntia',serif">Gothique (d'origine)</option>
+                <option value="'Bungee',sans-serif">Bungee (gros / fun)</option>
+                <option value="'Rubik Mono One',sans-serif">Rubik Mono (massif)</option>
+                <option value="'Bebas Neue',sans-serif">Bebas (haut / net)</option>
+                <option value="'Playfair Display',serif">Playfair (chic)</option>
+                <option value="'Permanent Marker',cursive">Marqueur</option>
+                <option value="'Pacifico',cursive">Pacifico (rétro)</option>
+                <option value="'Press Start 2P',monospace">Pixel arcade</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Typo des boutons / labels</label>
+              <select id="th-fort" onchange="applyTheme(true)">
+                <option value="'Archivo Black',sans-serif">Archivo Black (d'origine)</option>
+                <option value="'Bungee',sans-serif">Bungee</option>
+                <option value="'Bebas Neue',sans-serif">Bebas Neue</option>
+                <option value="'Rubik Mono One',sans-serif">Rubik Mono One</option>
+                <option value="'Space Grotesk',sans-serif">Space Grotesk</option>
+                <option value="'Press Start 2P',monospace">Pixel arcade</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-row">
+            <div class="field">
+              <label>Typo du texte courant</label>
+              <select id="th-texte" onchange="applyTheme(true)">
+                <option value="'Archivo',sans-serif">Archivo (d'origine)</option>
+                <option value="'Space Grotesk',sans-serif">Space Grotesk</option>
+                <option value="'Playfair Display',serif">Playfair Display</option>
+                <option value="'IBM Plex Mono',monospace">Mono</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Typo manuscrite (galerie)</label>
+              <select id="th-main" onchange="applyTheme(true)">
+                <option value="'Gochi Hand',cursive">Gochi Hand (d'origine)</option>
+                <option value="'Permanent Marker',cursive">Marqueur</option>
+                <option value="'Pacifico',cursive">Pacifico</option>
+                <option value="'Archivo',sans-serif">Sans-serif simple</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="big-btn bleu" onclick="saveTheme()">Enregistrer l'apparence →</button>
+          <button class="mini-btn" style="margin-left:12px" onclick="resetTheme()">Tout réinitialiser</button>
+          <p class="admin-note">Les changements s'appliquent en direct sur tout le site. Clique sur « Enregistrer » pour les conserver.</p>
         </div>
       </div>
 
@@ -921,6 +1019,116 @@ function setFilter(f, btn){
   renderAll();
 }
 
+/* ================= THÈME (apparence.exe) ================= */
+const fonds = {
+  ciel:"linear-gradient(180deg,#5FA8EC 0%,#8CCBF2 18%,#BDEDF5 55%,#A8E4F0 100%)",
+  sunset:"linear-gradient(180deg,#4D9FE8 0%,#F5D34D 40%,#F58A3D 70%,#F04D4D 100%)",
+  rose:"linear-gradient(180deg,#FF9ED2 0%,#FFC9E5 45%,#FFE8F4 100%)",
+  menthe:"linear-gradient(180deg,#5FE0C8 0%,#A8F0E4 45%,#E4FBF6 100%)",
+  nuit:"linear-gradient(180deg,#3B2E7E 0%,#7A5AC9 45%,#C9A8F0 100%)",
+  creme:"linear-gradient(180deg,#FFF6E0 0%,#FFEFD0 50%,#FBE3B8 100%)",
+  arc:"linear-gradient(180deg,#FF7EC2 0%,#F5D34D 25%,#5FE0C8 50%,#4D9FFF 75%,#B98CF5 100%)"
+};
+const themeDefault = {
+  fond:"ciel", c1:"#5FA8EC", c2:"#A8E4F0",
+  titre:"'UnifrakturMaguntia',serif",
+  fort:"'Archivo Black',sans-serif",
+  texte:"'Archivo',sans-serif",
+  main:"'Gochi Hand',cursive",
+  logo:""
+};
+let theme = {...themeDefault};
+
+function applyTheme(fromInputs){
+  if(fromInputs){
+    theme.fond  = document.getElementById("th-fond").value;
+    theme.c1    = document.getElementById("th-c1").value;
+    theme.c2    = document.getElementById("th-c2").value;
+    theme.titre = document.getElementById("th-titre").value;
+    theme.fort  = document.getElementById("th-fort").value;
+    theme.texte = document.getElementById("th-texte").value;
+    theme.main  = document.getElementById("th-main").value;
+    const row = document.getElementById("fond-perso-row");
+    if(row) row.style.display = theme.fond==="perso" ? "grid" : "none";
+  }
+  const r = document.documentElement.style;
+  r.setProperty("--fond", theme.fond==="perso"
+    ? `linear-gradient(180deg,${theme.c1} 0%,${theme.c2} 100%)`
+    : (fonds[theme.fond]||fonds.ciel));
+  r.setProperty("--f-titre", theme.titre);
+  r.setProperty("--f-fort", theme.fort);
+  r.setProperty("--f-texte", theme.texte);
+  r.setProperty("--f-main", theme.main);
+  applyLogo();
+}
+function applyLogo(){
+  const box = document.getElementById("h-logo");
+  if(!box) return;
+  if(theme.logo){
+    box.innerHTML = `<img src="${theme.logo}" alt="Logo">`;
+  } else if(!box.querySelector("svg")){
+    box.innerHTML = `<svg width="62" height="62" viewBox="0 0 100 100">
+      <path d="M50 2 58 26 76 8 72 33 97 28 78 46 100 55 76 62 90 84 65 74 62 100 50 77 38 100 35 74 10 84 24 62 0 55 22 46 3 28 28 33 24 8 42 26Z" fill="#131313" stroke="#fff" stroke-width="4"/>
+      <ellipse cx="50" cy="52" rx="16" ry="10" fill="#fff"/>
+      <circle cx="50" cy="52" r="5" fill="#131313"/></svg>`;
+  }
+}
+function fillThemeInputs(){
+  const ids = {"th-fond":"fond","th-c1":"c1","th-c2":"c2","th-titre":"titre","th-fort":"fort","th-texte":"texte","th-main":"main"};
+  for(const [id,key] of Object.entries(ids)){
+    const el = document.getElementById(id);
+    if(el) el.value = theme[key];
+  }
+  const row = document.getElementById("fond-perso-row");
+  if(row) row.style.display = theme.fond==="perso" ? "grid" : "none";
+  const prev = document.getElementById("logo-preview");
+  if(prev) prev.innerHTML = theme.logo ? `<img src="${theme.logo}" alt="logo">` : "";
+}
+function previewLogo(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  const img = new Image();
+  const reader = new FileReader();
+  reader.onload = e=>{
+    img.onload = ()=>{
+      const max = 300;
+      let w = img.width, h = img.height;
+      if(w>max || h>max){ const k = max/Math.max(w,h); w=Math.round(w*k); h=Math.round(h*k); }
+      const c = document.createElement("canvas");
+      c.width=w; c.height=h;
+      c.getContext("2d").drawImage(img,0,0,w,h);
+      theme.logo = c.toDataURL("image/png");
+      document.getElementById("logo-preview").innerHTML = `<img src="${theme.logo}" alt="logo">`;
+      applyLogo();
+      showToast("🖼","Logo changé — pense à enregistrer");
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(f);
+}
+function resetLogo(){
+  theme.logo = "";
+  document.getElementById("logo-preview").innerHTML = "";
+  const box = document.getElementById("h-logo");
+  if(box) box.innerHTML = "";
+  applyLogo();
+  showToast("↺","Logo d'origine remis");
+}
+async function saveTheme(){
+  await store.set("fdn3-theme", theme);
+  showToast("✔","Apparence enregistrée !");
+}
+async function resetTheme(){
+  if(!confirm("Remettre l'apparence d'origine ?")) return;
+  theme = {...themeDefault};
+  const box = document.getElementById("h-logo");
+  if(box) box.innerHTML = "";
+  fillThemeInputs();
+  applyTheme(false);
+  await store.set("fdn3-theme", theme);
+  showToast("↺","Apparence réinitialisée");
+}
+
 /* ================= ANIMATIONS DE CLIC ================= */
 function burst(x,y){
   const glyphs=["★","✦","✳","✚","❄"];
@@ -1114,6 +1322,7 @@ function adminLogin(){
     document.getElementById("admin-login").style.display="none";
     document.getElementById("admin-panel").style.display="block";
     document.getElementById("admin-pass").value="";
+    fillThemeInputs();
     renderAdminList();
   } else showToast("⛔","Mot de passe incorrect");
 }
@@ -1261,6 +1470,10 @@ function sendContact(){
 
 /* ================= INIT ================= */
 (async function init(){
+  const savedTheme = await store.get("fdn3-theme");
+  if(savedTheme) theme = {...themeDefault, ...savedTheme};
+  applyTheme(false);
+  fillThemeInputs();
   const saved = await store.get("fdn3-products");
   if(saved && Array.isArray(saved) && saved.length) products = saved;
   const savedGal = await store.get("fdn3-gallery");
