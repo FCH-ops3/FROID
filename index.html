@@ -51,7 +51,7 @@ body::after{
   opacity:.09;mix-blend-mode:overlay;
 }
 
-/* ============ SCROLLBAR RÉTRO ============ */
+/* ============ SCROLL RÉTRO ============ */
 ::-webkit-scrollbar{width:16px}
 ::-webkit-scrollbar-track{
   background:linear-gradient(90deg,#7FC4F2,#A8DEF5);
@@ -85,7 +85,7 @@ body::after{
 }
 @keyframes seg{to{transform:scaleY(1)}}
 
-/* ============ HEADER FENÊTRE ============ */
+/* ============ FENÊTRE ============ */
 .frame{position:relative;z-index:2}
 header{
   position:sticky;top:0;z-index:100;
@@ -123,7 +123,7 @@ header>*:last-child{border-right:none}
 .cart-count-bulle.vis{transform:scale(1)}
 .cart-cell{position:relative}
 
-/* ============ BARRE D'ADRESSE ============ */
+/* ============ BARRE D'AD ============ */
 .addressbar{
   position:sticky;top:74px;z-index:99;
   background:var(--gris);
@@ -268,7 +268,7 @@ header>*:last-child{border-right:none}
   text-align:center;padding:50px 20px;font-family:var(--f-fort);text-transform:uppercase;font-size:14px;
 }
 
-/* ============ MARQUEE STICKER (bande infos) ============ */
+/* ============ MARQUEE (bande infos) ============ */
 .infos{
   border-top:var(--bord);border-bottom:var(--bord);
   background:#fff;
@@ -401,7 +401,7 @@ footer .cc{
 .total-row .val{font-size:20px}
 .checkout-note{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#555;margin-top:10px}
 
-/* ============ TOAST (boîte de dialogue) ============ */
+/* ============ (boîte de dialogue) ============ */
 .toast{
   position:fixed;bottom:26px;left:50%;transform:translate(-50%,120px) rotate(-1deg);
   background:#fff;border:var(--bord);box-shadow:5px 5px 0 rgba(19,19,19,.8);
@@ -472,7 +472,7 @@ footer .cc{
 .card.smoosh .card-visual{animation:smoosh .45s cubic-bezier(.34,1.56,.64,1)}
 @keyframes smoosh{0%{transform:scale(1)}35%{transform:scale(.93,.88) rotate(-1.2deg)}70%{transform:scale(1.05,1.07) rotate(.8deg)}100%{transform:scale(1)}}
 
-/* ============ MODALE PRODUIT / LIGHTBOX ============ */
+/* ============ MODALE PRODUIT  ============ */
 .modal-overlay{
   position:fixed;inset:0;background:rgba(19,19,19,.5);z-index:210;
   display:none;align-items:center;justify-content:center;padding:20px;
@@ -648,7 +648,7 @@ footer .cc{
   </div>
 </div>
 
-<!-- ================================ PAGE ADMIN -->
+<!-- ================================ PAGE ADMIN V2 BUG TROUVER ET CORRIG  -->
 <div class="page" id="page-admin">
   <div class="bandeau">
     <div class="goth" style="font-size:clamp(34px,7vw,70px)">L'Atelier</div>
